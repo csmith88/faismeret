@@ -372,15 +372,6 @@
                     </button>
                 </div>
             </form>
-
-            <!-- Practice Restart Button at the End -->
-            <div id="practice-restart-container" class="hidden mt-5 pt-4 border-t border-stone-100 flex items-center justify-between gap-3">
-                <span class="text-xs text-stone-400">Újrakezdés a kiválasztott nemzetséggel és névbeállítással (Enter)</span>
-                <button id="practice-restart-btn" type="button" onclick="restartPracticeWithSettings()"
-                    class="bg-teal-600 hover:bg-teal-700 active:scale-[0.98] transition-all text-white font-semibold py-2.5 px-5 rounded-2xl shadow-sm text-sm whitespace-nowrap">
-                    Újra
-                </button>
-            </div>
         </div>
 
         <!-- Result Screen -->
@@ -419,6 +410,9 @@
             </div>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button id="practice-restart-btn" type="button" onclick="restartPracticeWithSettings()" class="hidden w-full sm:w-auto bg-teal-600 hover:bg-teal-700 active:scale-[0.98] text-white font-semibold py-3 px-8 rounded-2xl shadow-md transition-all">
+                    Újra
+                </button>
                 <button onclick="restartQuiz()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-8 rounded-2xl shadow-md transition-all">
                     Vissza a módválasztáshoz
                 </button>
@@ -982,14 +976,11 @@
             const latinLabel = document.getElementById('latin-answer-label');
             const promptEl = document.getElementById('quiz-photo-prompt');
             const nameBadge = document.getElementById('quiz-name-mode-badge');
-            const restartBox = document.getElementById('practice-restart-container');
 
             if (quizMode === 'practice') {
                 nameBadge.classList.remove('hidden');
-                restartBox.classList.remove('hidden');
             } else {
                 nameBadge.classList.add('hidden');
-                restartBox.classList.add('hidden');
             }
 
             if (mode === 'hu') {
@@ -1054,7 +1045,7 @@
         function updateTimer() {
             const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
             const minutes = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
-            const seconds = String(elapsedSeconds % 60).padStart(2, '0');
+            const seconds = String(elapsedSeconds % 60)).padStart(2, '0');
             document.getElementById('timer-display').innerText = `${minutes}:${seconds}`;
         }
 
@@ -1221,6 +1212,13 @@
             document.getElementById('screen-result').classList.remove('hidden');
             document.getElementById('header-stats').classList.add('hidden');
             document.getElementById('header-stats').classList.remove('flex');
+
+            const restartBtn = document.getElementById('practice-restart-btn');
+            if (quizMode === 'practice') {
+                restartBtn.classList.remove('hidden');
+            } else {
+                restartBtn.classList.add('hidden');
+            }
 
             let totalScore = 0;
             let resultListHtml = '';
@@ -1514,30 +1512,17 @@
                 }
             }
 
-            if (activeMode === 'quiz' && quizMode === 'practice') {
+            if (activeMode === 'quiz' && event.key === 'Enter' && quizMode === 'practice' && answerChecked) {
+                event.preventDefault();
+                document.getElementById('answer-form').requestSubmit();
+                return;
+            }
+
+            if (activeMode === 'result' && quizMode === 'practice' && event.key === 'Enter') {
                 const activeEl = document.activeElement;
-                const isTypingInAnswerField =
-                    activeEl === document.getElementById('user-answer') ||
-                    activeEl === document.getElementById('user-latin-answer');
-
-                if (event.key === 'Enter') {
-                    if (activeEl === document.getElementById('practice-restart-btn')) {
-                        event.preventDefault();
-                        restartPracticeWithSettings();
-                        return;
-                    }
-
-                    if (answerChecked && !isTypingInAnswerField) {
-                        event.preventDefault();
-                        document.getElementById('answer-form').requestSubmit();
-                        return;
-                    }
-
-                    if (!isTypingInAnswerField && activeEl !== document.getElementById('primary-action') && activeEl !== document.getElementById('skip-button')) {
-                        event.preventDefault();
-                        restartPracticeWithSettings();
-                        return;
-                    }
+                if (!activeEl || activeEl === document.body || activeEl === document.getElementById('practice-restart-btn')) {
+                    event.preventDefault();
+                    restartPracticeWithSettings();
                 }
             }
         });
