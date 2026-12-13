@@ -224,7 +224,7 @@
             </div>
         </div>
 
-        <!-- Study Screen (with clickable side TOC) -->
+        <!-- Study Screen (with clickable side TOC & fixed control layout) -->
         <div id="screen-study" class="hidden max-w-5xl w-full fade-in">
             <div class="flex flex-col lg:flex-row items-stretch lg:items-start gap-5">
                 <!-- Side Table of Contents (Genera) -->
@@ -243,31 +243,33 @@
                         <div id="study-progress-bar" class="bg-teal-600 h-full transition-all duration-300 rounded-full" style="width: 1.5%;"></div>
                     </div>
 
-                    <!-- Plant photo -->
-                    <div class="relative bg-gradient-to-br from-stone-900 to-stone-800 text-white rounded-2xl mb-3 text-center shadow-lg overflow-hidden min-h-[320px] sm:min-h-[420px]">
-                        <img id="study-tree-photo" src="" alt="Tanulandó fa fényképe" class="absolute inset-0 w-full h-full object-contain bg-stone-900">
+                    <!-- Fixed-height Plant Photo Container (prevents vertical button jump) -->
+                    <div class="relative bg-gradient-to-br from-stone-900 to-stone-800 text-white rounded-2xl mb-3 text-center shadow-lg overflow-hidden h-[320px] sm:h-[400px] shrink-0">
+                        <img id="study-tree-photo" src="" alt="Tanulandó fa fényképe" class="w-full h-full object-contain bg-stone-900">
                     </div>
 
-                    <!-- Multi-photo switcher (visible when tree has extra [name]_[n].png photos) -->
-                    <div id="study-photo-switcher" class="hidden items-center justify-between gap-2 mb-5 px-3 py-2 rounded-2xl bg-teal-50/90 border border-teal-200 text-xs sm:text-sm">
-                        <button id="study-prev-photo-btn" type="button" onclick="prevStudyPhoto()"
-                            class="bg-white hover:bg-teal-100 disabled:opacity-40 disabled:pointer-events-none text-teal-900 font-semibold py-1.5 px-3 rounded-xl border border-teal-200 transition-colors">
-                            &lsaquo; Előző fotó (Pg Up)
-                        </button>
-                        <span id="study-photo-counter" class="font-bold text-teal-900">Fotó 1 / 1</span>
-                        <button id="study-next-photo-btn" type="button" onclick="nextStudyPhoto()"
-                            class="bg-white hover:bg-teal-100 disabled:opacity-40 disabled:pointer-events-none text-teal-900 font-semibold py-1.5 px-3 rounded-xl border border-teal-200 transition-colors">
-                            Következő fotó (Pg Dn) &rsaquo;
-                        </button>
+                    <!-- Fixed-height Multi-photo switcher slot (always reserves space so controls never jump) -->
+                    <div class="h-11 mb-4 flex items-center">
+                        <div id="study-photo-switcher" class="hidden w-full items-center justify-between gap-2 px-3 py-1.5 rounded-2xl bg-teal-50/90 border border-teal-200 text-xs sm:text-sm">
+                            <button id="study-prev-photo-btn" type="button" onclick="prevStudyPhoto()"
+                                class="bg-white hover:bg-teal-100 disabled:opacity-40 disabled:pointer-events-none text-teal-900 font-semibold py-1.5 px-3 rounded-xl border border-teal-200 transition-colors">
+                                &lsaquo; Előző fotó (Pg Up)
+                            </button>
+                            <span id="study-photo-counter" class="font-bold text-teal-900">Fotó 1 / 1</span>
+                            <button id="study-next-photo-btn" type="button" onclick="nextStudyPhoto()"
+                                class="bg-white hover:bg-teal-100 disabled:opacity-40 disabled:pointer-events-none text-teal-900 font-semibold py-1.5 px-3 rounded-xl border border-teal-200 transition-colors">
+                                Következő fotó (Pg Dn) &rsaquo;
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Tree Names -->
-                    <div class="text-center mb-6 px-2">
+                    <div class="text-center mb-6 px-2 min-h-[96px] flex flex-col justify-center">
                         <div class="flex items-center justify-center gap-2 mb-1.5">
                             <span class="text-xs font-semibold uppercase tracking-wider text-teal-700" id="study-tree-id">#1</span>
                             <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200" id="study-tree-genus">Nemzetség: Juharok</span>
                         </div>
-                        <h3 id="study-tree-name" class="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight mb-1.5">
+                        <h3 id="study-tree-name" class="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight mb-1.5 leading-snug">
                             MEZEI JUHAR
                         </h3>
                         <p id="study-tree-latin" class="text-lg sm:text-xl italic font-medium text-emerald-700">
@@ -385,7 +387,7 @@
             </div>
 
             <!-- Score Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
                 <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-center">
                     <div class="text-3xl sm:text-4xl font-extrabold text-emerald-700 mb-1" id="res-score">0</div>
                     <div class="text-xs sm:text-sm font-medium text-emerald-900">Elért pont / maximum</div>
@@ -397,6 +399,18 @@
                 <div class="bg-stone-50 border border-stone-200 rounded-2xl p-5 text-center">
                     <div class="text-3xl sm:text-4xl font-extrabold text-stone-700 mb-1" id="res-time">00:00</div>
                     <div class="text-xs sm:text-sm font-medium text-stone-600">Összes idő</div>
+                </div>
+            </div>
+
+            <!-- Practice separate Hungarian / Latin score breakdown -->
+            <div id="res-practice-breakdown" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                <div id="res-hu-card" class="bg-teal-50/70 border border-teal-200 rounded-2xl px-5 py-3.5 flex items-center justify-between">
+                    <span class="text-sm font-bold text-teal-950">Magyar: <span id="res-hu-score" class="font-extrabold">0/0</span></span>
+                    <span id="res-hu-badge" class="text-base font-extrabold text-emerald-600"></span>
+                </div>
+                <div id="res-latin-card" class="bg-teal-50/70 border border-teal-200 rounded-2xl px-5 py-3.5 flex items-center justify-between">
+                    <span class="text-sm font-bold text-teal-950">Latin: <span id="res-latin-score" class="font-extrabold">0/0</span></span>
+                    <span id="res-latin-badge" class="text-base font-extrabold text-emerald-600"></span>
                 </div>
             </div>
 
@@ -1163,35 +1177,70 @@
             };
         }
 
+        function renderStatusIcon(status) {
+            if (status === 'ok') {
+                return `<span aria-label="Helyes" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-sm shrink-0">✓</span>`;
+            }
+            if (status === 'partial') {
+                return `<span aria-label="Részben helyes" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 text-amber-700 font-extrabold text-sm shrink-0">~</span>`;
+            }
+            return `<span aria-label="Hibás" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-rose-100 text-rose-700 font-extrabold text-sm shrink-0">✕</span>`;
+        }
+
         function showPracticeFeedback(tree) {
             const result = evaluateTree(tree);
             const { huEval, latinEval, totalPoints, maxPoints } = result;
             const mode = getActiveNameMode();
             const feedback = document.getElementById('answer-feedback');
 
-            const styles = totalPoints === maxPoints
-                ? ['bg-emerald-50', 'border-emerald-200', 'text-emerald-900']
+            const cardStyles = totalPoints === maxPoints
+                ? 'bg-emerald-50/70 border-emerald-200 text-stone-900'
                 : totalPoints > 0
-                    ? ['bg-amber-50', 'border-amber-200', 'text-amber-900']
-                    : ['bg-rose-50', 'border-rose-200', 'text-rose-900'];
+                    ? 'bg-amber-50/60 border-amber-200 text-stone-900'
+                    : 'bg-rose-50/60 border-rose-200 text-stone-900';
 
-            const breakdownParts = [];
-            if (mode !== 'latin') breakdownParts.push(`Magyar: ${huEval.points} pont`);
-            if (mode !== 'hu') breakdownParts.push(`Latin: ${latinEval.points} pont`);
+            const huStatus = huEval.points === 2 ? 'ok' : huEval.points === 1 ? 'partial' : 'bad';
+            const latinStatus = latinEval.points === 1 ? 'ok' : 'bad';
 
-            const huLine = mode !== 'latin'
-                ? `<div>Helyes magyar név: <strong>${escapeHtml(tree.name)}</strong> <span class="text-xs opacity-75">(${escapeHtml(tree.genus)})</span></div>`
-                : '';
-            const latinLine = mode !== 'hu'
-                ? `<div class="mt-1">Helyes latin név: <strong class="italic">${escapeHtml(tree.latin)}</strong> ${latinEval.points === 1 ? '<span class="text-emerald-700 font-semibold">(+1 pont)</span>' : '<span class="text-rose-700">(0 pont)</span>'}</div>`
-                : '';
+            const huRow = mode !== 'latin' ? `
+                <div class="flex items-start justify-between gap-3 rounded-xl bg-white/90 border border-stone-200/80 px-3.5 py-2.5">
+                    <div class="flex items-start gap-2.5 min-w-0">
+                        ${renderStatusIcon(huStatus)}
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold uppercase tracking-wide text-stone-500">Magyar név</div>
+                            <div class="font-bold text-stone-900 text-sm sm:text-base break-words">${escapeHtml(tree.name)}</div>
+                            <div class="text-xs text-stone-500">Nemzetség: ${escapeHtml(tree.genus)}${huEval.hasSpacingError ? ' • <span class="text-rose-600 font-semibold">szóköz-eltérés</span>' : ''}</div>
+                        </div>
+                    </div>
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0 ${huEval.points === 2 ? 'bg-emerald-100 text-emerald-800' : huEval.points === 1 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}">
+                        ${huEval.points}/2 pont
+                    </span>
+                </div>
+            ` : '';
 
-            feedback.className = `rounded-2xl border p-4 text-sm ${styles.join(' ')}`;
+            const latinRow = mode !== 'hu' ? `
+                <div class="flex items-start justify-between gap-3 rounded-xl bg-white/90 border border-stone-200/80 px-3.5 py-2.5">
+                    <div class="flex items-start gap-2.5 min-w-0">
+                        ${renderStatusIcon(latinStatus)}
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold uppercase tracking-wide text-stone-500">Latin név</div>
+                            <div class="font-bold italic text-emerald-800 text-sm sm:text-base break-words">${escapeHtml(tree.latin)}</div>
+                        </div>
+                    </div>
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0 ${latinEval.points === 1 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                        ${latinEval.points}/1 pont
+                    </span>
+                </div>
+            ` : '';
+
+            feedback.className = `rounded-2xl border p-3.5 sm:p-4 space-y-2.5 ${cardStyles}`;
             feedback.innerHTML = `
-                <div class="font-bold mb-1">Összesen: ${totalPoints} / ${maxPoints} pont (${breakdownParts.join(', ')})</div>
-                ${huEval.hasSpacingError ? '<div class="font-bold text-red-600 mb-1">Elírás (magyar név)</div>' : ''}
-                ${huLine}
-                ${latinLine}
+                <div class="flex items-center justify-between gap-2 pb-1">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-stone-600">Értékelés</span>
+                    <span class="text-sm font-extrabold text-stone-900">${totalPoints} / ${maxPoints} pont</span>
+                </div>
+                ${huRow}
+                ${latinRow}
             `;
             feedback.classList.remove('hidden');
             document.getElementById('user-answer').disabled = true;
@@ -1214,15 +1263,27 @@
             document.getElementById('header-stats').classList.remove('flex');
 
             const restartBtn = document.getElementById('practice-restart-btn');
+            const breakdownBox = document.getElementById('res-practice-breakdown');
+            const huCard = document.getElementById('res-hu-card');
+            const latinCard = document.getElementById('res-latin-card');
+
             if (quizMode === 'practice') {
                 restartBtn.classList.remove('hidden');
+                breakdownBox.classList.remove('hidden');
+                breakdownBox.classList.add('grid');
             } else {
                 restartBtn.classList.add('hidden');
+                breakdownBox.classList.add('hidden');
+                breakdownBox.classList.remove('grid');
             }
 
             let totalScore = 0;
+            let huScore = 0;
+            let latinScore = 0;
             let resultListHtml = '';
             const maxTotalScore = shuffledTrees.length * pointsPerTree;
+            const maxHuScore = shuffledTrees.length * 2;
+            const maxLatinScore = shuffledTrees.length * 1;
 
             document.getElementById('result-subtitle').innerText =
                 `Íme az összesített eredményed a(z) ${shuffledTrees.length} kérdésből.`;
@@ -1232,6 +1293,8 @@
                 const treeId = tree.id;
                 const { huText, latinText, huEval, latinEval, totalPoints } = evaluateTree(tree);
                 totalScore += totalPoints;
+                huScore += huEval.points;
+                latinScore += latinEval.points;
 
                 const scoreStyle = totalPoints === pointsPerTree
                     ? 'bg-emerald-100 text-emerald-800'
@@ -1272,6 +1335,28 @@
                         </div>
                     </div>
                 `;
+            }
+
+            if (quizMode === 'practice') {
+                if (mode !== 'latin') {
+                    huCard.classList.remove('hidden');
+                    huCard.classList.add('flex');
+                    document.getElementById('res-hu-score').innerText = `${huScore}/${maxHuScore}`;
+                    document.getElementById('res-hu-badge').innerText = huScore === maxHuScore ? '✓' : '';
+                } else {
+                    huCard.classList.add('hidden');
+                    huCard.classList.remove('flex');
+                }
+
+                if (mode !== 'hu') {
+                    latinCard.classList.remove('hidden');
+                    latinCard.classList.add('flex');
+                    document.getElementById('res-latin-score').innerText = `${latinScore}/${maxLatinScore}`;
+                    document.getElementById('res-latin-badge').innerText = latinScore === maxLatinScore ? '✓' : '';
+                } else {
+                    latinCard.classList.add('hidden');
+                    latinCard.classList.remove('flex');
+                }
             }
 
             document.getElementById('res-score').innerText = `${totalScore} / ${maxTotalScore}`;
