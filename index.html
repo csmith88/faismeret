@@ -87,20 +87,38 @@
             <p class="mt-3 text-xs text-stone-500"><span data-tree-count>65</span> fa • számonkérés: 50 kérdés • maximum <span data-max-score>195</span> pont (65 fa)</p>
         </div>
 
-        <!-- Practice Genus Selection Modal -->
+        <!-- Practice Genus & Name Mode Selection Modal -->
         <div id="practice-genus-modal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="bg-white rounded-3xl shadow-2xl border border-emerald-100 max-w-md w-full p-6 sm:p-7 fade-in">
                 <div class="flex items-center justify-between mb-4">
                     <div>
-                        <h3 class="text-xl font-extrabold text-stone-900">Nemzetségek kiválasztása</h3>
-                        <p class="text-xs sm:text-sm text-stone-500">Válaszd ki, mely nemzetségeket szeretnéd gyakorolni!</p>
+                        <h3 class="text-xl font-extrabold text-stone-900">Gyakorlás beállításai</h3>
+                        <p class="text-xs sm:text-sm text-stone-500">Válaszd ki a nemzetségeket és a gyakorlandó neveket!</p>
                     </div>
                     <button type="button" onclick="closePracticeModal()" class="text-stone-400 hover:text-stone-700 text-xl font-bold px-2 py-1 rounded-lg">
                         &times;
                     </button>
                 </div>
 
-                <div class="space-y-2 mb-5 max-h-[60vh] overflow-y-auto pr-1">
+                <!-- Name mode checkboxes -->
+                <div class="mb-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Gyakorlandó nevek</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-teal-50/70 border border-teal-200 hover:bg-teal-100/60 cursor-pointer text-sm font-semibold text-teal-950">
+                            <input id="practice-name-hu" type="checkbox" checked onchange="clearPracticeModalError()"
+                                class="w-4 h-4 accent-teal-600 rounded">
+                            <span>Magyar név</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-teal-50/70 border border-teal-200 hover:bg-teal-100/60 cursor-pointer text-sm font-semibold text-teal-950">
+                            <input id="practice-name-latin" type="checkbox" checked onchange="clearPracticeModalError()"
+                                class="w-4 h-4 accent-teal-600 rounded">
+                            <span>Latin név</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Nemzetségek</div>
+                <div class="space-y-2 mb-5 max-h-[50vh] overflow-y-auto pr-1">
                     <label class="flex items-center gap-3 p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200 cursor-pointer hover:bg-emerald-100/70 transition-colors font-bold text-emerald-950">
                         <input id="genus-mind" type="checkbox" checked onchange="toggleAllGenera(this.checked)"
                             class="w-4 h-4 accent-emerald-600 rounded">
@@ -192,7 +210,7 @@
                 </div>
 
                 <p id="practice-modal-error" class="hidden text-xs text-rose-600 font-semibold mb-3">
-                    Legalább egy nemzetséget válassz ki a gyakorláshoz!
+                    Legalább egy nemzetséget és egy gyakorlandó nevet válassz ki!
                 </p>
 
                 <div class="flex items-center justify-end gap-3">
@@ -206,59 +224,73 @@
             </div>
         </div>
 
-        <!-- Study Screen -->
-        <div id="screen-study" class="hidden max-w-2xl w-full bg-white rounded-3xl shadow-xl border border-emerald-100 p-6 sm:p-8 fade-in flex flex-col">
-            <!-- Progress Bar -->
-            <div class="w-full bg-stone-100 rounded-full h-3 mb-6 overflow-hidden border border-stone-200">
-                <div id="study-progress-bar" class="bg-teal-600 h-full transition-all duration-300 rounded-full" style="width: 1.5%;"></div>
-            </div>
+        <!-- Study Screen (with clickable side TOC) -->
+        <div id="screen-study" class="hidden max-w-5xl w-full fade-in">
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-start gap-5">
+                <!-- Side Table of Contents (Genera) -->
+                <aside aria-label="Nemzetség tartalomjegyzék" class="w-full lg:w-64 shrink-0 bg-white rounded-3xl shadow-xl border border-emerald-100 p-4 sm:p-5 lg:sticky lg:top-24">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-teal-900">Tartalomjegyzék</h2>
+                        <span class="text-[11px] font-semibold text-stone-400">Genusok</span>
+                    </div>
+                    <nav id="study-toc-list" class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible lg:max-h-[65vh] lg:overflow-y-auto pb-1 lg:pb-0 pr-0.5"></nav>
+                </aside>
 
-            <!-- Plant photo -->
-            <div class="relative bg-gradient-to-br from-stone-900 to-stone-800 text-white rounded-2xl mb-3 text-center shadow-lg overflow-hidden min-h-[320px] sm:min-h-[420px]">
-                <img id="study-tree-photo" src="" alt="Tanulandó fa fényképe" class="absolute inset-0 w-full h-full object-contain bg-stone-900">
-            </div>
+                <!-- Main Study Card -->
+                <div class="flex-1 bg-white rounded-3xl shadow-xl border border-emerald-100 p-6 sm:p-8 flex flex-col">
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-stone-100 rounded-full h-3 mb-6 overflow-hidden border border-stone-200">
+                        <div id="study-progress-bar" class="bg-teal-600 h-full transition-all duration-300 rounded-full" style="width: 1.5%;"></div>
+                    </div>
 
-            <!-- Multi-photo switcher (visible when tree has extra [name]_[n].png photos) -->
-            <div id="study-photo-switcher" class="hidden items-center justify-between gap-2 mb-5 px-3 py-2 rounded-2xl bg-teal-50/90 border border-teal-200 text-xs sm:text-sm">
-                <button id="study-prev-photo-btn" type="button" onclick="prevStudyPhoto()"
-                    class="bg-white hover:bg-teal-100 disabled:opacity-40 disabled:pointer-events-none text-teal-900 font-semibold py-1.5 px-3 rounded-xl border border-teal-200 transition-colors">
-                    &lsaquo; Előző fotó (Pg Up)
-                </button>
-                <span id="study-photo-counter" class="font-bold text-teal-900">Fotó 1 / 1</span>
-                <button id="study-next-photo-btn" type="button" onclick="nextStudyPhoto()"
-                    class="bg-white hover:bg-teal-100 disabled:opacity-40 disabled:pointer-events-none text-teal-900 font-semibold py-1.5 px-3 rounded-xl border border-teal-200 transition-colors">
-                    Következő fotó (Pg Dn) &rsaquo;
-                </button>
-            </div>
+                    <!-- Plant photo -->
+                    <div class="relative bg-gradient-to-br from-stone-900 to-stone-800 text-white rounded-2xl mb-3 text-center shadow-lg overflow-hidden min-h-[320px] sm:min-h-[420px]">
+                        <img id="study-tree-photo" src="" alt="Tanulandó fa fényképe" class="absolute inset-0 w-full h-full object-contain bg-stone-900">
+                    </div>
 
-            <!-- Tree Names -->
-            <div class="text-center mb-6 px-2">
-                <div class="flex items-center justify-center gap-2 mb-1.5">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-teal-700" id="study-tree-id">#1</span>
-                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200" id="study-tree-genus">Nemzetség: Juharok</span>
+                    <!-- Multi-photo switcher (visible when tree has extra [name]_[n].png photos) -->
+                    <div id="study-photo-switcher" class="hidden items-center justify-between gap-2 mb-5 px-3 py-2 rounded-2xl bg-teal-50/90 border border-teal-200 text-xs sm:text-sm">
+                        <button id="study-prev-photo-btn" type="button" onclick="prevStudyPhoto()"
+                            class="bg-white hover:bg-teal-100 disabled:opacity-40 disabled:pointer-events-none text-teal-900 font-semibold py-1.5 px-3 rounded-xl border border-teal-200 transition-colors">
+                            &lsaquo; Előző fotó (Pg Up)
+                        </button>
+                        <span id="study-photo-counter" class="font-bold text-teal-900">Fotó 1 / 1</span>
+                        <button id="study-next-photo-btn" type="button" onclick="nextStudyPhoto()"
+                            class="bg-white hover:bg-teal-100 disabled:opacity-40 disabled:pointer-events-none text-teal-900 font-semibold py-1.5 px-3 rounded-xl border border-teal-200 transition-colors">
+                            Következő fotó (Pg Dn) &rsaquo;
+                        </button>
+                    </div>
+
+                    <!-- Tree Names -->
+                    <div class="text-center mb-6 px-2">
+                        <div class="flex items-center justify-center gap-2 mb-1.5">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700" id="study-tree-id">#1</span>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200" id="study-tree-genus">Nemzetség: Juharok</span>
+                        </div>
+                        <h3 id="study-tree-name" class="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight mb-1.5">
+                            MEZEI JUHAR
+                        </h3>
+                        <p id="study-tree-latin" class="text-lg sm:text-xl italic font-medium text-emerald-700">
+                            Acer campestre
+                        </p>
+                    </div>
+
+                    <!-- Study Controls -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                        <button id="study-prev-btn" type="button" onclick="prevStudyTree()" class="bg-stone-100 hover:bg-stone-200 disabled:opacity-40 disabled:pointer-events-none active:scale-[0.98] text-stone-800 font-semibold py-3.5 px-5 rounded-2xl transition-all border border-stone-200 text-sm whitespace-nowrap">
+                            &lt;&lt; Előző
+                        </button>
+                        <input type="text" id="study-latin-input" autocomplete="off" placeholder="fa latin neve"
+                            class="flex-1 bg-stone-50 border border-stone-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 rounded-2xl px-4 py-3.5 text-stone-900 text-base italic outline-none transition-all text-center sm:text-left">
+                        <button id="study-next-btn" type="button" onclick="nextStudyTree()" class="bg-teal-600 hover:bg-teal-700 active:scale-[0.98] text-white font-semibold py-3.5 px-5 rounded-2xl shadow-md shadow-teal-600/20 transition-all text-sm whitespace-nowrap">
+                            Következő &gt;&gt;
+                        </button>
+                    </div>
+                    <p class="mt-3 text-center text-xs text-stone-400">
+                        Fa lapozás: Enter, &larr; / &rarr; nyilak vagy a fenti gombok • Fotó lapozás: Pg Up / Pg Dn vagy a fotóváltó gombok
+                    </p>
                 </div>
-                <h3 id="study-tree-name" class="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight mb-1.5">
-                    MEZEI JUHAR
-                </h3>
-                <p id="study-tree-latin" class="text-lg sm:text-xl italic font-medium text-emerald-700">
-                    Acer campestre
-                </p>
             </div>
-
-            <!-- Study Controls -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                <button id="study-prev-btn" type="button" onclick="prevStudyTree()" class="bg-stone-100 hover:bg-stone-200 disabled:opacity-40 disabled:pointer-events-none active:scale-[0.98] text-stone-800 font-semibold py-3.5 px-5 rounded-2xl transition-all border border-stone-200 text-sm whitespace-nowrap">
-                    &lt;&lt; Előző
-                </button>
-                <input type="text" id="study-latin-input" autocomplete="off" placeholder="fa latin neve"
-                    class="flex-1 bg-stone-50 border border-stone-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 rounded-2xl px-4 py-3.5 text-stone-900 text-base italic outline-none transition-all text-center sm:text-left">
-                <button id="study-next-btn" type="button" onclick="nextStudyTree()" class="bg-teal-600 hover:bg-teal-700 active:scale-[0.98] text-white font-semibold py-3.5 px-5 rounded-2xl shadow-md shadow-teal-600/20 transition-all text-sm whitespace-nowrap">
-                    Következő &gt;&gt;
-                </button>
-            </div>
-            <p class="mt-3 text-center text-xs text-stone-400">
-                Fa lapozás: Enter, &larr; / &rarr; nyilak vagy a fenti gombok • Fotó lapozás: Pg Up / Pg Dn vagy a fotóváltó gombok
-            </p>
         </div>
 
         <!-- Tree List Screen -->
@@ -292,7 +324,10 @@
         <div id="screen-quiz" class="hidden max-w-2xl w-full bg-white rounded-3xl shadow-xl border border-emerald-100 p-6 sm:p-8 fade-in flex flex-col">
             <!-- Top Bar with Back to Menu -->
             <div class="flex items-center justify-between gap-3 mb-4">
-                <span id="quiz-mode-badge" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Gyakorlás</span>
+                <div class="flex items-center flex-wrap gap-2">
+                    <span id="quiz-mode-badge" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Gyakorlás</span>
+                    <span id="quiz-name-mode-badge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">Magyar + Latin</span>
+                </div>
                 <button type="button" onclick="backToMenu()" class="bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold py-1.5 px-4 rounded-xl border border-stone-200 transition-all text-xs">
                     Vissza a főmenübe
                 </button>
@@ -307,20 +342,20 @@
             <div class="relative bg-gradient-to-br from-stone-900 to-stone-800 text-white rounded-2xl mb-6 text-center shadow-lg overflow-hidden min-h-[320px] sm:min-h-[420px]">
                 <img id="tree-photo" src="" alt="Felismerendő fa" class="absolute inset-0 w-full h-full object-contain bg-stone-900">
                 <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent pt-16 pb-5 px-5">
-                    <p class="text-stone-200 text-xs sm:text-sm">Írd be alulra a fa pontos magyar és latin nevét!</p>
+                    <p id="quiz-photo-prompt" class="text-stone-200 text-xs sm:text-sm">Írd be alulra a fa pontos magyar és latin nevét!</p>
                 </div>
             </div>
 
             <!-- Answer Input Form -->
             <form id="answer-form" onsubmit="submitAnswer(event)" class="space-y-4">
-                <div>
+                <div id="hu-answer-group">
                     <label for="user-answer" class="block text-sm font-medium text-stone-700 mb-1.5">A növény magyar neve:</label>
                     <input type="text" id="user-answer" autocomplete="off" placeholder="pl. Kocsányos tölgy..." 
                         class="w-full bg-stone-50 border border-stone-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-2xl px-4 py-3.5 text-stone-900 text-base outline-none transition-all">
                 </div>
 
-                <div>
-                    <label for="user-latin-answer" class="block text-sm font-medium text-stone-700 mb-1.5">A növény latin neve (+1 pont):</label>
+                <div id="latin-answer-group">
+                    <label for="user-latin-answer" id="latin-answer-label" class="block text-sm font-medium text-stone-700 mb-1.5">A növény latin neve (+1 pont):</label>
                     <input type="text" id="user-latin-answer" autocomplete="off" placeholder="pl. Quercus robur..." 
                         class="w-full bg-stone-50 border border-stone-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-2xl px-4 py-3.5 text-stone-900 text-base italic outline-none transition-all">
                 </div>
@@ -337,6 +372,15 @@
                     </button>
                 </div>
             </form>
+
+            <!-- Practice Restart Button at the End -->
+            <div id="practice-restart-container" class="hidden mt-5 pt-4 border-t border-stone-100 flex items-center justify-between gap-3">
+                <span class="text-xs text-stone-400">Újrakezdés a kiválasztott nemzetséggel és névbeállítással (Enter)</span>
+                <button id="practice-restart-btn" type="button" onclick="restartPracticeWithSettings()"
+                    class="bg-teal-600 hover:bg-teal-700 active:scale-[0.98] transition-all text-white font-semibold py-2.5 px-5 rounded-2xl shadow-sm text-sm whitespace-nowrap">
+                    Újra
+                </button>
+            </div>
         </div>
 
         <!-- Result Screen -->
@@ -570,6 +614,11 @@
         let quizMode = 'practice';
         let activeMode = 'welcome';
         let answerChecked = false;
+        let practiceNameMode = 'both'; // 'both' | 'hu' | 'latin'
+        let lastPracticeSettings = {
+            genera: null, // null = all
+            nameMode: 'both'
+        };
 
         const genusNames = [
             'nyir', 'csorgofa', 'fuz', 'tolgy', 'eperfa', 'japanakac', 'eger',
@@ -639,8 +688,12 @@
             document.title = `Növényismeret Kvíz - ${treeDatabase.length} fa`;
         }
 
-        function openPracticeModal() {
+        function clearPracticeModalError() {
             document.getElementById('practice-modal-error').classList.add('hidden');
+        }
+
+        function openPracticeModal() {
+            clearPracticeModalError();
             syncMindCheckbox();
             document.getElementById('practice-genus-modal').classList.remove('hidden');
         }
@@ -653,7 +706,7 @@
             document.querySelectorAll('input[name="practice-genus"]').forEach(cb => {
                 cb.checked = checked;
             });
-            document.getElementById('practice-modal-error').classList.add('hidden');
+            clearPracticeModalError();
         }
 
         function syncMindCheckbox() {
@@ -661,22 +714,45 @@
             const allChecked = checkboxes.length > 0 && checkboxes.every(cb => cb.checked);
             document.getElementById('genus-mind').checked = allChecked;
             if (checkboxes.some(cb => cb.checked)) {
-                document.getElementById('practice-modal-error').classList.add('hidden');
+                clearPracticeModalError();
             }
+        }
+
+        function getSelectedNameMode() {
+            const huChecked = document.getElementById('practice-name-hu').checked;
+            const latinChecked = document.getElementById('practice-name-latin').checked;
+            if (huChecked && latinChecked) return 'both';
+            if (huChecked) return 'hu';
+            if (latinChecked) return 'latin';
+            return null;
         }
 
         function confirmPracticeSelection() {
             const selectedGenera = [...document.querySelectorAll('input[name="practice-genus"]:checked')]
                 .map(cb => cb.value);
+            const nameMode = getSelectedNameMode();
 
-            if (selectedGenera.length === 0) {
+            if (selectedGenera.length === 0 || !nameMode) {
                 document.getElementById('practice-modal-error').classList.remove('hidden');
                 return;
             }
 
+            lastPracticeSettings = {
+                genera: selectedGenera,
+                nameMode
+            };
+
             const pool = treeDatabase.filter(tree => selectedGenera.includes(getFilterCategory(tree)));
             closePracticeModal();
-            startQuiz('practice', pool);
+            startQuiz('practice', pool, nameMode);
+        }
+
+        function restartPracticeWithSettings() {
+            const nameMode = lastPracticeSettings.nameMode || 'both';
+            const pool = Array.isArray(lastPracticeSettings.genera)
+                ? treeDatabase.filter(tree => lastPracticeSettings.genera.includes(getFilterCategory(tree)))
+                : treeDatabase;
+            startQuiz('practice', pool, nameMode);
         }
 
         function backToMenu() {
@@ -728,6 +804,54 @@
             }
 
             document.getElementById('screen-tree-list').classList.remove('hidden');
+        }
+
+        function getStudyGeneraEntries() {
+            const entries = [];
+            const seen = new Set();
+            treeDatabase.forEach((tree, index) => {
+                if (!seen.has(tree.genus)) {
+                    seen.add(tree.genus);
+                    const count = treeDatabase.filter(t => t.genus === tree.genus).length;
+                    entries.push({
+                        genus: tree.genus,
+                        firstIndex: index,
+                        count
+                    });
+                }
+            });
+            return entries;
+        }
+
+        function renderStudyToc(activeGenus) {
+            const tocContainer = document.getElementById('study-toc-list');
+            const entries = getStudyGeneraEntries();
+
+            tocContainer.innerHTML = entries.map(entry => {
+                const isActive = entry.genus === activeGenus;
+                const btnClasses = isActive
+                    ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
+                    : 'bg-stone-50 hover:bg-teal-50 text-stone-700 hover:text-teal-950 border-stone-200 hover:border-teal-200';
+                const badgeClasses = isActive
+                    ? 'bg-white/20 text-white'
+                    : 'bg-white text-stone-500 border border-stone-200';
+
+                return `
+                    <button type="button" onclick="jumpToGenus('${escapeHtml(entry.genus).replace(/'/g, "\\'")}')"
+                        class="shrink-0 lg:w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all text-left ${btnClasses}">
+                        <span class="truncate">${escapeHtml(entry.genus)}</span>
+                        <span class="text-[11px] px-1.5 py-0.5 rounded-md font-bold ${badgeClasses}">${entry.count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function jumpToGenus(genus) {
+            const idx = treeDatabase.findIndex(t => t.genus === genus);
+            if (idx !== -1) {
+                currentStudyIndex = idx;
+                loadStudyTree();
+            }
         }
 
         function startStudy() {
@@ -795,6 +919,8 @@
             studyPhotos = [getImagePath(tree.name)];
             currentStudyPhotoIndex = 0;
 
+            renderStudyToc(tree.genus);
+
             document.getElementById('study-tree-id').innerText = `#${tree.id}`;
             document.getElementById('study-tree-genus').innerText = `Nemzetség: ${tree.genus}`;
             document.getElementById('study-tree-name').innerText = tree.name;
@@ -838,9 +964,58 @@
             }
         }
 
-        function startQuiz(mode, customPool = null) {
+        function getActiveNameMode() {
+            return quizMode === 'practice' ? practiceNameMode : 'both';
+        }
+
+        function getMaxPointsForCurrentMode() {
+            const mode = getActiveNameMode();
+            if (mode === 'hu') return 2;
+            if (mode === 'latin') return 1;
+            return MAX_POINTS_PER_TREE;
+        }
+
+        function configureQuizNameInputs() {
+            const mode = getActiveNameMode();
+            const huGroup = document.getElementById('hu-answer-group');
+            const latinGroup = document.getElementById('latin-answer-group');
+            const latinLabel = document.getElementById('latin-answer-label');
+            const promptEl = document.getElementById('quiz-photo-prompt');
+            const nameBadge = document.getElementById('quiz-name-mode-badge');
+            const restartBox = document.getElementById('practice-restart-container');
+
+            if (quizMode === 'practice') {
+                nameBadge.classList.remove('hidden');
+                restartBox.classList.remove('hidden');
+            } else {
+                nameBadge.classList.add('hidden');
+                restartBox.classList.add('hidden');
+            }
+
+            if (mode === 'hu') {
+                huGroup.classList.remove('hidden');
+                latinGroup.classList.add('hidden');
+                promptEl.innerText = 'Írd be alulra a fa pontos magyar nevét!';
+                nameBadge.innerText = 'Csak magyar név';
+            } else if (mode === 'latin') {
+                huGroup.classList.add('hidden');
+                latinGroup.classList.remove('hidden');
+                latinLabel.innerText = 'A növény latin neve:';
+                promptEl.innerText = 'Írd be alulra a fa pontos latin nevét!';
+                nameBadge.innerText = 'Csak latin név';
+            } else {
+                huGroup.classList.remove('hidden');
+                latinGroup.classList.remove('hidden');
+                latinLabel.innerText = 'A növény latin neve (+1 pont):';
+                promptEl.innerText = 'Írd be alulra a fa pontos magyar és latin nevét!';
+                nameBadge.innerText = 'Magyar + Latin név';
+            }
+        }
+
+        function startQuiz(mode, customPool = null, nameMode = 'both') {
             activeMode = 'quiz';
             quizMode = mode;
+            practiceNameMode = mode === 'practice' ? nameMode : 'both';
 
             const basePool = mode === 'exam'
                 ? [...treeDatabase].sort(() => Math.random() - 0.5).slice(0, EXAM_QUESTION_COUNT)
@@ -866,9 +1041,12 @@
             document.getElementById('quiz-mode-badge').innerText =
                 mode === 'practice' ? `Gyakorlás (${shuffledTrees.length} fa)` : `Számonkérés (${shuffledTrees.length} kérdés)`;
 
+            configureQuizNameInputs();
+
             startTime = Date.now();
             clearInterval(timerInterval);
             timerInterval = setInterval(updateTimer, 1000);
+            updateTimer();
 
             loadQuestion();
         }
@@ -912,6 +1090,7 @@
             const existing = getStoredAnswer(tree.id);
             const inputField = document.getElementById('user-answer');
             const latinInputField = document.getElementById('user-latin-answer');
+            const mode = getActiveNameMode();
 
             inputField.value = existing.hu;
             latinInputField.value = existing.latin;
@@ -921,15 +1100,21 @@
             document.getElementById('answer-feedback').classList.add('hidden');
             document.getElementById('skip-button').classList.remove('hidden');
             document.getElementById('primary-action-text').innerText = quizMode === 'practice' ? 'Ellenőrzés' : 'Következő';
-            inputField.focus();
+
+            if (mode === 'latin') {
+                latinInputField.focus();
+            } else {
+                inputField.focus();
+            }
         }
 
         function recordCurrentInputs(tree) {
-            const huVal = document.getElementById('user-answer').value.trim();
-            const latinVal = document.getElementById('user-latin-answer').value.trim();
+            const mode = getActiveNameMode();
+            const huVal = mode !== 'latin' ? document.getElementById('user-answer').value.trim() : '';
+            const latinVal = mode !== 'hu' ? document.getElementById('user-latin-answer').value.trim() : '';
             userAnswers[tree.id] = {
-                hu: huVal || "(Kihagyva)",
-                latin: latinVal || "(Kihagyva)"
+                hu: mode !== 'latin' ? (huVal || "(Kihagyva)") : "(Nem kért)",
+                latin: mode !== 'hu' ? (latinVal || "(Kihagyva)") : "(Nem kért)"
             };
         }
 
@@ -967,36 +1152,55 @@
 
         function evaluateTree(tree) {
             const answer = getStoredAnswer(tree.id);
-            const huEval = evaluateAnswer(answer.hu, tree.name);
-            const latinEval = evaluateLatinAnswer(answer.latin, tree.latin);
+            const mode = getActiveNameMode();
+            const huEval = mode !== 'latin'
+                ? evaluateAnswer(answer.hu, tree.name)
+                : { points: 0, label: 'Nem kért', hasSpacingError: false };
+            const latinEval = mode !== 'hu'
+                ? evaluateLatinAnswer(answer.latin, tree.latin)
+                : { points: 0, label: 'Nem kért' };
             const totalPoints = huEval.points + latinEval.points;
+            const maxPoints = getMaxPointsForCurrentMode();
 
             return {
-                huText: answer.hu || "(Nincs válasz)",
-                latinText: answer.latin || "(Nincs válasz)",
+                huText: mode !== 'latin' ? (answer.hu || "(Nincs válasz)") : "(Nem kért)",
+                latinText: mode !== 'hu' ? (answer.latin || "(Nincs válasz)") : "(Nem kért)",
                 huEval,
                 latinEval,
-                totalPoints
+                totalPoints,
+                maxPoints
             };
         }
 
         function showPracticeFeedback(tree) {
             const result = evaluateTree(tree);
-            const { huEval, latinEval, totalPoints } = result;
+            const { huEval, latinEval, totalPoints, maxPoints } = result;
+            const mode = getActiveNameMode();
             const feedback = document.getElementById('answer-feedback');
 
-            const styles = totalPoints === MAX_POINTS_PER_TREE
+            const styles = totalPoints === maxPoints
                 ? ['bg-emerald-50', 'border-emerald-200', 'text-emerald-900']
                 : totalPoints > 0
                     ? ['bg-amber-50', 'border-amber-200', 'text-amber-900']
                     : ['bg-rose-50', 'border-rose-200', 'text-rose-900'];
 
+            const breakdownParts = [];
+            if (mode !== 'latin') breakdownParts.push(`Magyar: ${huEval.points} pont`);
+            if (mode !== 'hu') breakdownParts.push(`Latin: ${latinEval.points} pont`);
+
+            const huLine = mode !== 'latin'
+                ? `<div>Helyes magyar név: <strong>${escapeHtml(tree.name)}</strong> <span class="text-xs opacity-75">(${escapeHtml(tree.genus)})</span></div>`
+                : '';
+            const latinLine = mode !== 'hu'
+                ? `<div class="mt-1">Helyes latin név: <strong class="italic">${escapeHtml(tree.latin)}</strong> ${latinEval.points === 1 ? '<span class="text-emerald-700 font-semibold">(+1 pont)</span>' : '<span class="text-rose-700">(0 pont)</span>'}</div>`
+                : '';
+
             feedback.className = `rounded-2xl border p-4 text-sm ${styles.join(' ')}`;
             feedback.innerHTML = `
-                <div class="font-bold mb-1">Összesen: ${totalPoints} / ${MAX_POINTS_PER_TREE} pont (Magyar: ${huEval.points} pont, Latin: ${latinEval.points} pont)</div>
+                <div class="font-bold mb-1">Összesen: ${totalPoints} / ${maxPoints} pont (${breakdownParts.join(', ')})</div>
                 ${huEval.hasSpacingError ? '<div class="font-bold text-red-600 mb-1">Elírás (magyar név)</div>' : ''}
-                <div>Helyes magyar név: <strong>${escapeHtml(tree.name)}</strong> <span class="text-xs opacity-75">(${escapeHtml(tree.genus)})</span></div>
-                <div class="mt-1">Helyes latin név: <strong class="italic">${escapeHtml(tree.latin)}</strong> ${latinEval.points === 1 ? '<span class="text-emerald-700 font-semibold">(+1 pont)</span>' : '<span class="text-rose-700">(0 pont)</span>'}</div>
+                ${huLine}
+                ${latinLine}
             `;
             feedback.classList.remove('hidden');
             document.getElementById('user-answer').disabled = true;
@@ -1010,6 +1214,8 @@
         function finishQuiz() {
             clearInterval(timerInterval);
             activeMode = 'result';
+            const mode = getActiveNameMode();
+            const pointsPerTree = getMaxPointsForCurrentMode();
             
             document.getElementById('screen-quiz').classList.add('hidden');
             document.getElementById('screen-result').classList.remove('hidden');
@@ -1018,7 +1224,7 @@
 
             let totalScore = 0;
             let resultListHtml = '';
-            const maxTotalScore = shuffledTrees.length * MAX_POINTS_PER_TREE;
+            const maxTotalScore = shuffledTrees.length * pointsPerTree;
 
             document.getElementById('result-subtitle').innerText =
                 `Íme az összesített eredményed a(z) ${shuffledTrees.length} kérdésből.`;
@@ -1029,7 +1235,7 @@
                 const { huText, latinText, huEval, latinEval, totalPoints } = evaluateTree(tree);
                 totalScore += totalPoints;
 
-                const scoreStyle = totalPoints === MAX_POINTS_PER_TREE
+                const scoreStyle = totalPoints === pointsPerTree
                     ? 'bg-emerald-100 text-emerald-800'
                     : totalPoints > 0
                         ? 'bg-amber-100 text-amber-800'
@@ -1041,22 +1247,30 @@
                     ? 'text-emerald-600'
                     : 'text-rose-600';
 
+                const correctDetailsHtml = `
+                    ${mode !== 'latin' ? `<div class="text-xs text-stone-500">Helyes magyar név: <strong class="text-emerald-700">${escapeHtml(tree.name)}</strong></div>` : ''}
+                    ${mode !== 'hu' ? `<div class="text-xs text-stone-500">Helyes latin név: <strong class="italic text-emerald-700">${escapeHtml(tree.latin)}</strong></div>` : ''}
+                `;
+
+                const userDetailsHtml = `
+                    ${mode !== 'latin' ? `<div class="text-sm font-medium ${huAnswerStyle}">${escapeHtml(huText)}</div>` : ''}
+                    ${mode !== 'hu' ? `<div class="text-xs font-medium italic ${latinAnswerStyle}">${escapeHtml(latinText)}</div>` : ''}
+                `;
+
                 resultListHtml += `
                     <div class="p-4 flex items-center justify-between gap-4 hover:bg-stone-50 transition-colors">
                         <div class="flex items-center gap-3">
                             <span class="w-12 h-8 rounded-xl flex items-center justify-center font-bold text-xs ${scoreStyle}">
-                                ${totalPoints}/${MAX_POINTS_PER_TREE}
+                                ${totalPoints}/${pointsPerTree}
                             </span>
                             <div>
                                 <div class="text-sm font-semibold text-stone-900">${i + 1}. kérdés • Fa #${treeId} <span class="text-xs font-normal text-stone-500">(${escapeHtml(tree.genus)})</span></div>
-                                <div class="text-xs text-stone-500">Helyes magyar név: <strong class="text-emerald-700">${escapeHtml(tree.name)}</strong></div>
-                                <div class="text-xs text-stone-500">Helyes latin név: <strong class="italic text-emerald-700">${escapeHtml(tree.latin)}</strong></div>
+                                ${correctDetailsHtml}
                             </div>
                         </div>
                         <div class="text-right">
                             <div class="text-xs text-stone-400">Te válaszaid:</div>
-                            <div class="text-sm font-medium ${huAnswerStyle}">${escapeHtml(huText)}</div>
-                            <div class="text-xs font-medium italic ${latinAnswerStyle}">${escapeHtml(latinText)}</div>
+                            ${userDetailsHtml}
                         </div>
                     </div>
                 `;
@@ -1139,16 +1353,21 @@
                 }
 
                 const statisticsRows = [['Fa neve', 'Helyes', 'Részben jó', 'Hibás', 'Latin']];
+                const mode = getActiveNameMode();
 
                 shuffledTrees.forEach(tree => {
                     const counts = existingCounts.get(tree.name) || [0, 0, 0, 0];
                     const { huEval, latinEval } = evaluateTree(tree);
 
-                    if (huEval.points === 2) counts[0]++;
-                    else if (huEval.points === 1) counts[1]++;
-                    else counts[2]++;
+                    if (mode !== 'latin') {
+                        if (huEval.points === 2) counts[0]++;
+                        else if (huEval.points === 1) counts[1]++;
+                        else counts[2]++;
+                    }
 
-                    if (latinEval.points === 1) counts[3]++;
+                    if (mode !== 'hu' && latinEval.points === 1) {
+                        counts[3]++;
+                    }
 
                     existingCounts.set(tree.name, counts);
                 });
@@ -1206,7 +1425,7 @@
         }
 
         function evaluateLatinAnswer(userLatinText, actualLatinText) {
-            if (!userLatinText || userLatinText === "(Kihagyva)" || userLatinText === "(Nincs válasz)") {
+            if (!userLatinText || userLatinText === "(Kihagyva)" || userLatinText === "(Nincs válasz)" || userLatinText === "(Nem kért)") {
                 return { points: 0, label: 'Nincs helyes latin név' };
             }
 
@@ -1216,7 +1435,7 @@
         }
 
         function evaluateAnswer(userText, actualText) {
-            if (!userText || userText === "(Kihagyva)" || userText === "(Nincs válasz)") {
+            if (!userText || userText === "(Kihagyva)" || userText === "(Nincs válasz)" || userText === "(Nem kért)") {
                 return { points: 0, label: 'Nincs helyes válasz' };
             }
 
@@ -1295,9 +1514,31 @@
                 }
             }
 
-            if (activeMode === 'quiz' && event.key === 'Enter' && quizMode === 'practice' && answerChecked) {
-                event.preventDefault();
-                document.getElementById('answer-form').requestSubmit();
+            if (activeMode === 'quiz' && quizMode === 'practice') {
+                const activeEl = document.activeElement;
+                const isTypingInAnswerField =
+                    activeEl === document.getElementById('user-answer') ||
+                    activeEl === document.getElementById('user-latin-answer');
+
+                if (event.key === 'Enter') {
+                    if (activeEl === document.getElementById('practice-restart-btn')) {
+                        event.preventDefault();
+                        restartPracticeWithSettings();
+                        return;
+                    }
+
+                    if (answerChecked && !isTypingInAnswerField) {
+                        event.preventDefault();
+                        document.getElementById('answer-form').requestSubmit();
+                        return;
+                    }
+
+                    if (!isTypingInAnswerField && activeEl !== document.getElementById('primary-action') && activeEl !== document.getElementById('skip-button')) {
+                        event.preventDefault();
+                        restartPracticeWithSettings();
+                        return;
+                    }
+                }
             }
         });
 
