@@ -3,7 +3,7 @@
 <html lang="hu" data-author="Kovács Károly" data-year="2026">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="author" content="Kovács Károly">
     <meta name="copyright" content="Kovács Károly, 2026">
     <title>Növényismeret Kvíz - 65 Fa</title>
@@ -13,6 +13,7 @@
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
         .fade-in {
             animation: fadeIn 0.4s ease-in-out forwards;
@@ -21,46 +22,49 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        .swipe-photo-area {
+            touch-action: pan-y;
+        }
     </style>
 </head>
-<body class="bg-gradient-to-br from-emerald-50 via-teal-50 to-stone-100 min-h-screen text-stone-800 flex flex-col justify-between">
+<body class="bg-gradient-to-br from-emerald-50 via-teal-50 to-stone-100 min-h-screen text-stone-800 flex flex-col justify-between overflow-x-hidden">
 
-    <header class="w-full bg-white/80 backdrop-blur-md border-b border-emerald-100 sticky top-0 z-50 px-6 py-4 flex items-center justify-between shadow-sm">
-        <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xl shadow-md shadow-emerald-200">
+    <header class="w-full bg-white/80 backdrop-blur-md border-b border-emerald-100 sticky top-0 z-50 px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between shadow-sm">
+        <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg sm:text-xl shadow-md shadow-emerald-200 shrink-0">
                 🌱
             </div>
-            <div>
-                <h1 class="font-bold text-lg text-emerald-900 tracking-tight">Erdészeti Növényismeret</h1>
-                <p class="text-xs text-stone-500"><span data-tree-count>65</span> fás interaktív gyakorló kvíz</p>
+            <div class="min-w-0">
+                <h1 class="font-bold text-base sm:text-lg text-emerald-900 tracking-tight truncate">Erdészeti Növényismeret</h1>
+                <p class="text-xs text-stone-500 truncate"><span data-tree-count>65</span> fás interaktív gyakorló kvíz</p>
             </div>
         </div>
-        <div id="header-stats" class="hidden items-center space-x-4 text-sm font-medium text-stone-600">
-            <div id="header-timer-badge" class="bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200 text-emerald-800 flex items-center gap-1.5">
+        <div id="header-stats" class="hidden items-center space-x-2 sm:space-x-4 text-xs sm:text-sm font-medium text-stone-600 shrink-0">
+            <div id="header-timer-badge" class="bg-emerald-50 px-2.5 sm:px-3 py-1.5 rounded-full border border-emerald-200 text-emerald-800 flex items-center gap-1">
                 ⏱️ <span id="timer-display">00:00</span>
             </div>
-            <div class="bg-stone-100 px-3 py-1.5 rounded-full border border-stone-200">
-                <span id="header-q-label">Kérdés:</span> <span id="current-q-num" class="font-bold text-emerald-700">1</span> / <span id="header-total-num" data-tree-count>65</span>
+            <div class="bg-stone-100 px-2.5 sm:px-3 py-1.5 rounded-full border border-stone-200 whitespace-nowrap">
+                <span id="header-q-label" class="hidden sm:inline">Kérdés:</span> <span id="current-q-num" class="font-bold text-emerald-700">1</span> / <span id="header-total-num" data-tree-count>65</span>
             </div>
-            <button id="header-home-btn" onclick="backToMenu()" class="hidden bg-stone-100 hover:bg-stone-200 text-stone-700 px-3 py-1.5 rounded-full border border-stone-200 transition-colors text-xs font-semibold">
-                Vissza a főmenübe
+            <button id="header-home-btn" onclick="backToMenu()" class="hidden bg-stone-100 hover:bg-stone-200 text-stone-700 px-2.5 sm:px-3 py-1.5 rounded-full border border-stone-200 transition-colors text-xs font-semibold whitespace-nowrap">
+                Főmenü
             </button>
         </div>
     </header>
 
-    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+    <main class="flex-grow flex items-center justify-center p-3 sm:p-6">
         
         <!-- Welcome Screen -->
-        <div id="screen-welcome" class="max-w-xl w-full bg-white rounded-3xl shadow-xl border border-emerald-100 p-8 sm:p-10 fade-in text-center">
-            <div class="w-20 h-20 bg-emerald-100 rounded-2xl mx-auto flex items-center justify-center text-4xl mb-6 shadow-inner">
+        <div id="screen-welcome" class="max-w-xl w-full bg-white rounded-3xl shadow-xl border border-emerald-100 p-6 sm:p-10 fade-in text-center">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 bg-emerald-100 rounded-2xl mx-auto flex items-center justify-center text-3xl sm:text-4xl mb-5 sm:mb-6 shadow-inner">
                 🌳
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mb-3">Készülj fel a növényismeret vizsgára!</h2>
-            <p class="text-stone-600 mb-8 leading-relaxed text-sm sm:text-base">
+            <p class="text-stone-600 mb-6 sm:mb-8 leading-relaxed text-sm sm:text-base">
                 Ez az alkalmazás segítségedre lesz mind a(z) <span data-tree-count>65</span> erdészeti fa elsajátításában. A rendszer a növények fényképeit mutatja, neked pedig be kell írnod a nevüket.
             </p>
             
-            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 mb-8 text-left text-sm text-emerald-900 space-y-2">
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 mb-6 sm:mb-8 text-left text-sm text-emerald-900 space-y-2">
                 <div class="font-semibold flex items-center gap-2">💡 Tippek a gyakorláshoz:</div>
                 <ul class="list-disc list-inside space-y-1 text-emerald-800 text-xs sm:text-sm">
                     <li>Használhatsz magyar tudományos vagy megszokott neveket (pl. bükkfa, kocsányos tölgy).</li>
@@ -71,16 +75,16 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button onclick="startStudy()" class="bg-teal-600 hover:bg-teal-700 active:scale-[0.98] transition-all text-white font-semibold py-4 px-5 rounded-2xl shadow-lg shadow-teal-600/30 text-lg">
+                <button onclick="startStudy()" class="bg-teal-600 hover:bg-teal-700 active:scale-[0.98] transition-all text-white font-semibold py-3.5 sm:py-4 px-5 rounded-2xl shadow-lg shadow-teal-600/30 text-base sm:text-lg">
                     Tanulás
                 </button>
-                <button onclick="showTreeList()" class="bg-sky-700 hover:bg-sky-800 active:scale-[0.98] transition-all text-white font-semibold py-4 px-5 rounded-2xl shadow-lg shadow-sky-700/25 text-lg">
+                <button onclick="showTreeList()" class="bg-sky-700 hover:bg-sky-800 active:scale-[0.98] transition-all text-white font-semibold py-3.5 sm:py-4 px-5 rounded-2xl shadow-lg shadow-sky-700/25 text-base sm:text-lg">
                     Fák listája
                 </button>
-                <button onclick="openPracticeModal()" class="bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] transition-all text-white font-semibold py-4 px-5 rounded-2xl shadow-lg shadow-emerald-600/30 text-lg">
+                <button onclick="openPracticeModal()" class="bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] transition-all text-white font-semibold py-3.5 sm:py-4 px-5 rounded-2xl shadow-lg shadow-emerald-600/30 text-base sm:text-lg">
                     Gyakorlás
                 </button>
-                <button onclick="startQuiz('exam')" class="bg-stone-800 hover:bg-stone-900 active:scale-[0.98] transition-all text-white font-semibold py-4 px-5 rounded-2xl shadow-lg text-lg">
+                <button onclick="startQuiz('exam')" class="bg-stone-800 hover:bg-stone-900 active:scale-[0.98] transition-all text-white font-semibold py-3.5 sm:py-4 px-5 rounded-2xl shadow-lg text-base sm:text-lg">
                     Számonkérés
                 </button>
             </div>
@@ -230,12 +234,12 @@
             </div>
         </div>
 
-        <!-- Study Screen (with clickable side TOC & fixed control layout) -->
+        <!-- Study Screen (with clickable side TOC, swipe support & mobile layout) -->
         <div id="screen-study" class="hidden max-w-5xl w-full fade-in">
-            <div class="flex flex-col lg:flex-row items-stretch lg:items-start gap-5">
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-start gap-4 lg:gap-5">
                 <!-- Side Table of Contents (Genera) -->
-                <aside aria-label="Nemzetség tartalomjegyzék" class="w-full lg:w-64 shrink-0 bg-white rounded-3xl shadow-xl border border-emerald-100 p-4 sm:p-5 lg:sticky lg:top-24">
-                    <div class="flex items-center justify-between mb-3">
+                <aside aria-label="Nemzetség tartalomjegyzék" class="w-full lg:w-64 shrink-0 bg-white rounded-3xl shadow-xl border border-emerald-100 p-3.5 sm:p-5 lg:sticky lg:top-24">
+                    <div class="flex items-center justify-between mb-2.5 lg:mb-3">
                         <h2 class="text-xs font-extrabold uppercase tracking-wider text-teal-900">Tartalomjegyzék</h2>
                         <span class="text-[11px] font-semibold text-stone-400">Genusok</span>
                     </div>
@@ -243,19 +247,22 @@
                 </aside>
 
                 <!-- Main Study Card -->
-                <div class="flex-1 bg-white rounded-3xl shadow-xl border border-emerald-100 p-6 sm:p-8 flex flex-col">
+                <div class="flex-1 bg-white rounded-3xl shadow-xl border border-emerald-100 p-4 sm:p-8 flex flex-col">
                     <!-- Progress Bar -->
-                    <div class="w-full bg-stone-100 rounded-full h-3 mb-6 overflow-hidden border border-stone-200">
+                    <div class="w-full bg-stone-100 rounded-full h-2.5 sm:h-3 mb-4 sm:mb-6 overflow-hidden border border-stone-200">
                         <div id="study-progress-bar" class="bg-teal-600 h-full transition-all duration-300 rounded-full" style="width: 1.5%;"></div>
                     </div>
 
-                    <!-- Fixed-height Plant Photo Container (prevents vertical button jump) -->
-                    <div class="relative bg-gradient-to-br from-stone-900 to-stone-800 text-white rounded-2xl mb-3 text-center shadow-lg overflow-hidden h-[320px] sm:h-[400px] shrink-0">
-                        <img id="study-tree-photo" src="" alt="Tanulandó fa fényképe" class="w-full h-full object-contain bg-stone-900">
+                    <!-- Plant Photo Container (supports horizontal swipe on mobile & desktop) -->
+                    <div id="study-photo-container" class="swipe-photo-area relative bg-gradient-to-br from-stone-900 to-stone-800 text-white rounded-2xl mb-2.5 sm:mb-3 text-center shadow-lg overflow-hidden h-[260px] sm:h-[400px] shrink-0 select-none">
+                        <img id="study-tree-photo" src="" alt="Tanulandó fa fényképe" class="w-full h-full object-contain bg-stone-900 pointer-events-none">
+                        <div id="study-mobile-photo-badge" class="hidden sm:hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 bg-black/70 backdrop-blur-sm text-white text-[11px] font-semibold px-3 py-1 rounded-full border border-white/15 pointer-events-none">
+                            <span id="study-mobile-photo-counter">Fotó 1 / 1</span> • Legyints balra/jobbra
+                        </div>
                     </div>
 
-                    <!-- Fixed-height Multi-photo switcher slot (always reserves space so controls never jump) -->
-                    <div class="h-11 mb-4 flex items-center">
+                    <!-- Desktop Multi-photo switcher (hidden on mobile where swipe is used) -->
+                    <div class="hidden sm:flex h-11 mb-4 items-center">
                         <div id="study-photo-switcher" class="hidden w-full items-center justify-between gap-2 px-3 py-1.5 rounded-2xl bg-teal-50/90 border border-teal-200 text-xs sm:text-sm">
                             <button id="study-prev-photo-btn" type="button" onclick="prevStudyPhoto()"
                                 class="bg-white hover:bg-teal-100 disabled:opacity-40 disabled:pointer-events-none text-teal-900 font-semibold py-1.5 px-3 rounded-xl border border-teal-200 transition-colors">
@@ -270,112 +277,112 @@
                     </div>
 
                     <!-- Tree Names -->
-                    <div class="text-center mb-6 px-2 min-h-[96px] flex flex-col justify-center">
-                        <div class="flex items-center justify-center gap-2 mb-1.5">
+                    <div class="text-center mb-4 sm:mb-6 px-1 sm:px-2 min-h-[84px] sm:min-h-[96px] flex flex-col justify-center">
+                        <div class="flex items-center justify-center gap-2 mb-1 sm:mb-1.5">
                             <span class="text-xs font-semibold uppercase tracking-wider text-teal-700" id="study-tree-id">#1</span>
                             <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200" id="study-tree-genus">Nemzetség: Juharok</span>
                         </div>
-                        <h3 id="study-tree-name" class="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight mb-1.5 leading-snug">
+                        <h3 id="study-tree-name" class="text-xl sm:text-3xl font-extrabold text-stone-900 tracking-tight mb-1 sm:mb-1.5 leading-snug">
                             MEZEI JUHAR
                         </h3>
-                        <p id="study-tree-latin" class="text-lg sm:text-xl italic font-medium text-emerald-700">
+                        <p id="study-tree-latin" class="text-base sm:text-xl italic font-medium text-emerald-700">
                             Acer campestre
                         </p>
                     </div>
 
                     <!-- Study Controls -->
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                        <button id="study-prev-btn" type="button" onclick="prevStudyTree()" class="bg-stone-100 hover:bg-stone-200 disabled:opacity-40 disabled:pointer-events-none active:scale-[0.98] text-stone-800 font-semibold py-3.5 px-5 rounded-2xl transition-all border border-stone-200 text-sm whitespace-nowrap">
+                    <div class="flex flex-row items-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
+                        <button id="study-prev-btn" type="button" onclick="prevStudyTree()" class="bg-stone-100 hover:bg-stone-200 disabled:opacity-40 disabled:pointer-events-none active:scale-[0.98] text-stone-800 font-semibold py-3 sm:py-3.5 px-3.5 sm:px-5 rounded-2xl transition-all border border-stone-200 text-xs sm:text-sm whitespace-nowrap">
                             &lt;&lt; Előző
                         </button>
                         <input type="text" id="study-latin-input" autocomplete="off" placeholder="fa latin neve"
-                            class="flex-1 bg-stone-50 border border-stone-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 rounded-2xl px-4 py-3.5 text-stone-900 text-base italic outline-none transition-all text-center sm:text-left">
-                        <button id="study-next-btn" type="button" onclick="nextStudyTree()" class="bg-teal-600 hover:bg-teal-700 active:scale-[0.98] text-white font-semibold py-3.5 px-5 rounded-2xl shadow-md shadow-teal-600/20 transition-all text-sm whitespace-nowrap">
+                            class="hidden sm:block flex-1 bg-stone-50 border border-stone-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 rounded-2xl px-4 py-3.5 text-stone-900 text-base italic outline-none transition-all text-center sm:text-left">
+                        <button id="study-next-btn" type="button" onclick="nextStudyTree()" class="flex-1 sm:flex-initial bg-teal-600 hover:bg-teal-700 active:scale-[0.98] text-white font-semibold py-3 sm:py-3.5 px-3.5 sm:px-5 rounded-2xl shadow-md shadow-teal-600/20 transition-all text-xs sm:text-sm whitespace-nowrap">
                             Következő &gt;&gt;
                         </button>
                     </div>
-                    <p class="mt-3 text-center text-xs text-stone-400">
-                        Fa lapozás: Enter, &larr; / &rarr; nyilak vagy a fenti gombok • Fotó lapozás: Pg Up / Pg Dn vagy a fotóváltó gombok
+                    <p class="hidden sm:block mt-3 text-center text-xs text-stone-400">
+                        Fa lapozás: Enter, &larr; / &rarr; nyilak vagy a fenti gombok • Fotó lapozás: Pg Up / Pg Dn, legyintés vagy a fotóváltó gombok
                     </p>
                 </div>
             </div>
         </div>
 
-        <!-- Tree List Screen -->
-        <div id="screen-tree-list" class="hidden max-w-5xl w-full bg-white rounded-3xl shadow-xl border border-emerald-100 p-6 sm:p-8 fade-in flex flex-col">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-                <div>
-                    <h2 class="text-2xl font-extrabold text-stone-900">Fák listája (<span data-tree-count>65</span>)</h2>
-                    <p class="text-xs sm:text-sm text-stone-500">Összes erdészeti fa fotóval, nemzetséggel, magyar és latin névvel</p>
+        <!-- Tree List Screen (horizontally compressed on mobile without genus column; spacious on desktop) -->
+        <div id="screen-tree-list" class="hidden max-w-5xl w-full bg-white rounded-3xl shadow-xl border border-emerald-100 p-3.5 sm:p-8 fade-in flex flex-col">
+            <div class="flex flex-row items-center justify-between gap-2 mb-4 sm:mb-5">
+                <div class="min-w-0">
+                    <h2 class="text-lg sm:text-2xl font-extrabold text-stone-900 truncate">Fák listája (<span data-tree-count>65</span>)</h2>
+                    <p class="hidden sm:block text-sm text-stone-500">Összes erdészeti fa fotóval, nemzetséggel, magyar és latin névvel</p>
                 </div>
-                <button type="button" onclick="backToMenu()" class="self-start sm:self-auto bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold py-2.5 px-5 rounded-2xl border border-stone-200 transition-all text-sm">
+                <button type="button" onclick="backToMenu()" class="shrink-0 bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold py-2 sm:py-2.5 px-3.5 sm:px-5 rounded-2xl border border-stone-200 transition-all text-xs sm:text-sm whitespace-nowrap">
                     Vissza a főmenübe
                 </button>
             </div>
 
-            <div class="max-h-[70vh] overflow-y-auto border border-stone-200 rounded-2xl shadow-inner">
-                <table class="w-full text-left border-collapse">
-                    <thead class="bg-emerald-50 text-emerald-950 sticky top-0 z-10 border-b border-emerald-200 text-xs sm:text-sm uppercase tracking-wider">
+            <div class="max-h-[72vh] overflow-y-auto overflow-x-hidden border border-stone-200 rounded-2xl shadow-inner">
+                <table class="w-full text-left border-collapse table-fixed sm:table-auto">
+                    <thead class="bg-emerald-50 text-emerald-950 sticky top-0 z-10 border-b border-emerald-200 text-[11px] sm:text-sm uppercase tracking-wider">
                         <tr>
-                            <th class="py-3.5 px-4 font-bold w-[232px]">Fotó</th>
-                            <th class="py-3.5 px-4 font-bold">Magyar név</th>
-                            <th class="py-3.5 px-4 font-bold">Nemzetség</th>
-                            <th class="py-3.5 px-4 font-bold">Latin név</th>
+                            <th class="py-2.5 px-2 sm:py-3.5 sm:px-4 font-bold w-[76px] sm:w-[232px]">Fotó</th>
+                            <th class="py-2.5 px-2 sm:py-3.5 sm:px-4 font-bold">Magyar név</th>
+                            <th class="hidden sm:table-cell py-3.5 px-4 font-bold">Nemzetség</th>
+                            <th class="py-2.5 px-2 sm:py-3.5 sm:px-4 font-bold">Latin név</th>
                         </tr>
                     </thead>
-                    <tbody id="tree-list-tbody" class="divide-y divide-stone-200 text-sm sm:text-base"></tbody>
+                    <tbody id="tree-list-tbody" class="divide-y divide-stone-200 text-xs sm:text-base"></tbody>
                 </table>
             </div>
         </div>
 
         <!-- Quiz Screen -->
-        <div id="screen-quiz" class="hidden max-w-2xl w-full bg-white rounded-3xl shadow-xl border border-emerald-100 p-6 sm:p-8 fade-in flex flex-col">
+        <div id="screen-quiz" class="hidden max-w-2xl w-full bg-white rounded-3xl shadow-xl border border-emerald-100 p-4 sm:p-8 fade-in flex flex-col">
             <!-- Top Bar with Back to Menu -->
-            <div class="flex items-center justify-between gap-3 mb-4">
-                <div class="flex items-center flex-wrap gap-2">
-                    <span id="quiz-mode-badge" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Gyakorlás</span>
-                    <span id="quiz-name-mode-badge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">Magyar + Latin</span>
+            <div class="flex items-center justify-between gap-2 sm:gap-3 mb-4">
+                <div class="flex items-center flex-wrap gap-1.5 sm:gap-2">
+                    <span id="quiz-mode-badge" class="text-[11px] sm:text-xs font-bold uppercase tracking-wider px-2.5 sm:px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Gyakorlás</span>
+                    <span id="quiz-name-mode-badge" class="hidden text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">Magyar + Latin</span>
                 </div>
-                <button type="button" onclick="backToMenu()" class="bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold py-1.5 px-4 rounded-xl border border-stone-200 transition-all text-xs">
+                <button type="button" onclick="backToMenu()" class="bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold py-1.5 px-3 sm:px-4 rounded-xl border border-stone-200 transition-all text-xs whitespace-nowrap">
                     Vissza a főmenübe
                 </button>
             </div>
 
             <!-- Progress Bar -->
-            <div class="w-full bg-stone-100 rounded-full h-3 mb-6 overflow-hidden border border-stone-200">
+            <div class="w-full bg-stone-100 rounded-full h-3 mb-5 sm:mb-6 overflow-hidden border border-stone-200">
                 <div id="progress-bar" class="bg-emerald-600 h-full transition-all duration-300 rounded-full" style="width: 1.5%;"></div>
             </div>
 
             <!-- Plant photo -->
-            <div class="relative bg-gradient-to-br from-stone-900 to-stone-800 text-white rounded-2xl mb-6 text-center shadow-lg overflow-hidden min-h-[320px] sm:min-h-[420px]">
+            <div class="relative bg-gradient-to-br from-stone-900 to-stone-800 text-white rounded-2xl mb-5 sm:mb-6 text-center shadow-lg overflow-hidden min-h-[260px] sm:min-h-[420px]">
                 <img id="tree-photo" src="" alt="Felismerendő fa" class="absolute inset-0 w-full h-full object-contain bg-stone-900">
-                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent pt-16 pb-5 px-5">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent pt-14 sm:pt-16 pb-4 sm:pb-5 px-4 sm:px-5">
                     <p id="quiz-photo-prompt" class="text-stone-200 text-xs sm:text-sm">Írd be alulra a fa pontos magyar és latin nevét!</p>
                 </div>
             </div>
 
             <!-- Answer Input Form -->
-            <form id="answer-form" onsubmit="submitAnswer(event)" class="space-y-4">
+            <form id="answer-form" onsubmit="submitAnswer(event)" class="space-y-3.5 sm:space-y-4">
                 <div id="hu-answer-group">
-                    <label for="user-answer" class="block text-sm font-medium text-stone-700 mb-1.5">A növény magyar neve:</label>
+                    <label for="user-answer" class="block text-xs sm:text-sm font-medium text-stone-700 mb-1 sm:mb-1.5">A növény magyar neve:</label>
                     <input type="text" id="user-answer" autocomplete="off" placeholder="pl. Kocsányos tölgy..." 
-                        class="w-full bg-stone-50 border border-stone-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-2xl px-4 py-3.5 text-stone-900 text-base outline-none transition-all">
+                        class="w-full bg-stone-50 border border-stone-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-2xl px-4 py-3 sm:py-3.5 text-stone-900 text-base outline-none transition-all">
                 </div>
 
                 <div id="latin-answer-group">
-                    <label for="user-latin-answer" id="latin-answer-label" class="block text-sm font-medium text-stone-700 mb-1.5">A növény latin neve (+1 pont):</label>
+                    <label for="user-latin-answer" id="latin-answer-label" class="block text-xs sm:text-sm font-medium text-stone-700 mb-1 sm:mb-1.5">A növény latin neve (+1 pont):</label>
                     <input type="text" id="user-latin-answer" autocomplete="off" placeholder="pl. Quercus robur..." 
-                        class="w-full bg-stone-50 border border-stone-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-2xl px-4 py-3.5 text-stone-900 text-base italic outline-none transition-all">
+                        class="w-full bg-stone-50 border border-stone-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-2xl px-4 py-3 sm:py-3.5 text-stone-900 text-base italic outline-none transition-all">
                 </div>
 
                 <div id="answer-feedback" class="hidden rounded-2xl border p-4 text-sm"></div>
 
-                <div class="flex items-center gap-3 pt-2">
-                    <button id="primary-action" type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] transition-all text-white font-semibold py-3.5 px-6 rounded-2xl shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2">
+                <div class="flex items-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
+                    <button id="primary-action" type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] transition-all text-white font-semibold py-3.5 px-5 sm:px-6 rounded-2xl shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 text-sm sm:text-base">
                         <span id="primary-action-text">Ellenőrzés</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                     </button>
-                    <button id="skip-button" type="button" onclick="skipQuestion()" class="bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium py-3.5 px-5 rounded-2xl transition-all border border-stone-200 text-sm">
+                    <button id="skip-button" type="button" onclick="skipQuestion()" class="bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium py-3.5 px-4 sm:px-5 rounded-2xl transition-all border border-stone-200 text-xs sm:text-sm">
                         Kihagyás
                     </button>
                 </div>
@@ -383,9 +390,9 @@
         </div>
 
         <!-- Result Screen -->
-        <div id="screen-result" class="hidden max-w-3xl w-full bg-white rounded-3xl shadow-xl border border-emerald-100 p-6 sm:p-10 fade-in">
-            <div class="text-center mb-8">
-                <div class="w-20 h-20 bg-emerald-100 rounded-3xl mx-auto flex items-center justify-center text-4xl mb-4 shadow-inner">
+        <div id="screen-result" class="hidden max-w-3xl w-full bg-white rounded-3xl shadow-xl border border-emerald-100 p-5 sm:p-10 fade-in">
+            <div class="text-center mb-6 sm:mb-8">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-emerald-100 rounded-3xl mx-auto flex items-center justify-center text-3xl sm:text-4xl mb-4 shadow-inner">
                     🏆
                 </div>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mb-2">Kvíz Kitöltve!</h2>
@@ -393,28 +400,28 @@
             </div>
 
             <!-- Score Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-center">
-                    <div class="text-3xl sm:text-4xl font-extrabold text-emerald-700 mb-1" id="res-score">0</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-4">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-5 text-center">
+                    <div class="text-2xl sm:text-4xl font-extrabold text-emerald-700 mb-1" id="res-score">0</div>
                     <div class="text-xs sm:text-sm font-medium text-emerald-900">Elért pont / maximum</div>
                 </div>
-                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-5 text-center">
-                    <div class="text-3xl sm:text-4xl font-extrabold text-sky-700 mb-1" id="res-percent">0%</div>
+                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 sm:p-5 text-center">
+                    <div class="text-2xl sm:text-4xl font-extrabold text-sky-700 mb-1" id="res-percent">0%</div>
                     <div class="text-xs sm:text-sm font-medium text-sky-900">Eredmény százalékban</div>
                 </div>
-                <div class="bg-stone-50 border border-stone-200 rounded-2xl p-5 text-center">
-                    <div class="text-3xl sm:text-4xl font-extrabold text-stone-700 mb-1" id="res-time">00:00</div>
+                <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 sm:p-5 text-center">
+                    <div class="text-2xl sm:text-4xl font-extrabold text-stone-700 mb-1" id="res-time">00:00</div>
                     <div class="text-xs sm:text-sm font-medium text-stone-600">Összes idő</div>
                 </div>
             </div>
 
             <!-- Practice separate Hungarian / Latin score breakdown -->
-            <div id="res-practice-breakdown" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-                <div id="res-hu-card" class="bg-teal-50/70 border border-teal-200 rounded-2xl px-5 py-3.5 flex items-center justify-between">
+            <div id="res-practice-breakdown" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 mb-6 sm:mb-8">
+                <div id="res-hu-card" class="bg-teal-50/70 border border-teal-200 rounded-2xl px-4 sm:px-5 py-3.5 flex items-center justify-between">
                     <span class="text-sm font-bold text-teal-950">Magyar: <span id="res-hu-score" class="font-extrabold">0/0</span></span>
                     <span id="res-hu-badge" class="text-base font-extrabold text-emerald-600"></span>
                 </div>
-                <div id="res-latin-card" class="bg-teal-50/70 border border-teal-200 rounded-2xl px-5 py-3.5 flex items-center justify-between">
+                <div id="res-latin-card" class="bg-teal-50/70 border border-teal-200 rounded-2xl px-4 sm:px-5 py-3.5 flex items-center justify-between">
                     <span class="text-sm font-bold text-teal-950">Latin: <span id="res-latin-score" class="font-extrabold">0/0</span></span>
                     <span id="res-latin-badge" class="text-base font-extrabold text-emerald-600"></span>
                 </div>
@@ -436,11 +443,11 @@
                 <button onclick="restartQuiz()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-8 rounded-2xl shadow-md transition-all">
                     Vissza a módválasztáshoz
                 </button>
-                <button id="statistics-button" onclick="addToStatistics()" class="w-full sm:w-auto bg-stone-800 hover:bg-stone-900 text-white font-semibold py-3 px-8 rounded-2xl shadow-md transition-all">
+                <button id="statistics-button" onclick="addToStatistics()" class="hidden sm:inline-flex items-center justify-center w-full sm:w-auto bg-stone-800 hover:bg-stone-900 text-white font-semibold py-3 px-8 rounded-2xl shadow-md transition-all">
                     Statisztikához adás
                 </button>
             </div>
-            <p id="statistics-status" class="hidden mt-3 text-center text-sm"></p>
+            <p id="statistics-status" class="hidden sm:block mt-3 text-center text-sm"></p>
         </div>
 
     </main>
@@ -463,9 +470,9 @@
         const MAX_POINTS_PER_TREE = 3;
         const EXAM_QUESTION_COUNT = 50;
 
-        // Teljes 65 fás adatbázis a docx sorrendjében (1-65) és nemzetség mezővel
+        // Teljes fás adatbázis (1-96) és nemzetség mezővel
         const treeDatabase = [
-			// Acer (6 db)
+			// Acer
 			{ id: 1, genus: "Juharok", name: "MEZEI JUHAR", latin: "Acer campestre" },
 			{ id: 2, genus: "Juharok", name: "ZÖLD JUHAR", latin: "Acer negundo" },
 			{ id: 3, genus: "Juharok", name: "KORAI JUHAR", latin: "Acer platanoides" },
@@ -473,7 +480,7 @@
 			{ id: 5, genus: "Juharok", name: "EZÜST JUHAR", latin: "Acer saccharinum" },
 			{ id: 6, genus: "Juharok", name: "FEHÉR-RÓZSASZÍN TARKA LEVELŰ ZÖLDJUHAR", latin: "Acer negundo 'Flamingo'" },
 
-			// Quercus (6 db)
+			// Quercus
 			{ id: 7, genus: "Tölgyek", name: "CSERTÖLGY", latin: "Quercus cerris" },
 			{ id: 8, genus: "Tölgyek", name: "MAGYAR TÖLGY", latin: "Quercus conferta" },
 			{ id: 9, genus: "Tölgyek", name: "MOLYHOS TÖLGY", latin: "Quercus pubescens" },
@@ -482,7 +489,7 @@
 			{ id: 12, genus: "Tölgyek", name: "VÖRÖS TÖLGY", latin: "Quercus rubra" },
 			{ id: 13, genus: "Tölgyek", name: "OSZLOPOS KOCSÁNYOS TÖLGY", latin: "Quercus robur 'Fastigiata'" },
 
-			// Populus (6 db)
+			// Populus
 			{ id: 14, genus: "Nyárfák", name: "FEHÉR NYÁR", latin: "Populus alba" },
 			{ id: 15, genus: "Nyárfák", name: "FEKETE NYÁR", latin: "Populus nigra" },
 			{ id: 16, genus: "Nyárfák", name: "SZÜRKE NYÁR", latin: "Populus x canescens" },
@@ -490,7 +497,7 @@
 			{ id: 18, genus: "Nyárfák", name: "JEGENYENYÁR", latin: "Populus nigra cv. Italica" },
 			{ id: 19, genus: "Nyárfák", name: "REZGŐ NYÁR", latin: "Populus tremula" },
 
-			// Prunus (5 db)
+			// Prunus
 			{ id: 20, genus: "Csonthéjasok", name: "ZSELNICEMEGGY", latin: "Prunus padus" },
 			{ id: 21, genus: "Csonthéjasok", name: "MADÁRCSERESZNYE", latin: "Prunus avium" },
 			{ id: 22, genus: "Csonthéjasok", name: "VÉRSZILVA", latin: "Prunus cerasifera 'Nigra'" },
@@ -499,77 +506,77 @@
 			{ id: 25, genus: "Csonthéjasok", name: "KÖKÉNY", latin: "Prunus spinosa" },
 			{ id: 26, genus: "Csonthéjasok", name: "SAJMEGGY", latin: "Prunus mahaleb" },
 
-			// Fraxinus (4 db)
+			// Fraxinus
 			{ id: 27, genus: "Kőrisek", name: "KESKENYLEVELŰ KŐRIS", latin: "Fraxinus angustifolia" },
 			{ id: 28, genus: "Kőrisek", name: "MAGAS KŐRIS", latin: "Fraxinus excelsior" },
 			{ id: 29, genus: "Kőrisek", name: "VIRÁGOS KŐRIS", latin: "Fraxinus ornus" },
 			{ id: 30, genus: "Kőrisek", name: "GÖMBKŐRIS", latin: "Fraxinus ornus 'Mecsek'" },
 			{ id: 31, genus: "Kőrisek", name: "MAGYAR KŐRIS", latin: "Fraxinus angustifolia subsp. pannonica" },
 
-			// Tilia (3 db)
+			// Tilia
 			{ id: 32, genus: "Hársak", name: "KISLEVELŰ HÁRS", latin: "Tilia cordata" },
 			{ id: 33, genus: "Hársak", name: "NAGYLEVELŰ HÁRS", latin: "Tilia platyphyllos" },
 			{ id: 34, genus: "Hársak", name: "EZÜST HÁRS", latin: "Tilia tomentosa" },
 
-			// Morus (3 db)
+			// Morus
 			{ id: 35, genus: "Eperfák", name: "FEHÉR EPERFA", latin: "Morus alba" },
 			{ id: 36, genus: "Eperfák", name: "FEKETE EPERFA", latin: "Morus nigra" },
 			{ id: 37, genus: "Eperfák", name: "CSÜNGŐ EPERFA", latin: "Morus alba 'Pendula'" },
 
-			// Salix (2 db)
+			// Salix
 			{ id: 38, genus: "Fűzek", name: "FEHÉR FŰZ", latin: "Salix alba" },
 			{ id: 39, genus: "Fűzek", name: "CSAVART FŰZ", latin: "Salix matsudana 'Tortuosa'" },
 
-			// Juglans (2 db)
+			// Juglans
 			{ id: 40, genus: "Diófélék", name: "FEKETE DIÓ", latin: "Juglans nigra" },
 			{ id: 41, genus: "Diófélék", name: "KÖZÖNSÉGES DIÓ", latin: "Juglans regia" },
 
-			// Pyrus (2 db)
+			// Pyrus
 			{ id: 42, genus: "Körték", name: "MAGYAR VADKÖRTE", latin: "Pyrus magyarica" },
 			{ id: 43, genus: "Körték", name: "KÍNAI DÍSZKÖRTE", latin: "Pyrus calleryana 'Chanticleer'" },
 
-			// Catalpa (2 db)
+			// Catalpa
 			{ id: 44, genus: "Szivarfák", name: "SZÍVLEVELŰ SZIVARFA", latin: "Catalpa bignonioides" },
 			{ id: 45, genus: "Szivarfák", name: "GÖMBSZIVARFA", latin: "Catalpa bignonioides 'Nana'" },
 
-			// Robinia (2 db)
+			// Robinia
 			{ id: 46, genus: "Akácok", name: "FEHÉR AKÁC", latin: "Robinia pseudoacacia" },
 			{ id: 47, genus: "Akácok", name: "GÖMBAKÁC", latin: "Robinia pseudoacacia 'Umbraculifera'" },
 
-			// Styphnolobium (2 db)
+			// Styphnolobium
 			{ id: 48, genus: "Akácok", name: "JAPÁNAKÁC", latin: "Styphnolobium japonicum" },
 			{ id: 49, genus: "Akácok", name: "CSÜNGŐ ÁGÚ JAPÁNAKÁC", latin: "Styphnolobium japonicum 'Pendula'" },
 
-			// Aesculus (2 db)
+			// Aesculus
 			{ id: 50, genus: "Gesztenyék", name: "VADGESZTENYE", latin: "Aesculus hippocastanum" },
 			{ id: 51, genus: "Gesztenyék", name: "PIROSVIRÁGÚ VADGESZTENYE", latin: "Aesculus x carnea 'Briotii'" },
 
-			// Fagus (2 db)
+			// Fagus
 			{ id: 52, genus: "Bükk", name: "KÖZÖNSÉGES BÜKK", latin: "Fagus sylvatica" },
 			{ id: 53, genus: "Bükk", name: "AMERIKAI BÜKK", latin: "Fagus grandifolia" },
 
-			// Pinus (2 db)
+			// Pinus
 			{ id: 54, genus: "Fenyők", name: "FEKETEFENYŐ", latin: "Pinus nigra" },
 			{ id: 55, genus: "Fenyők", name: "ERDEIFENYŐ", latin: "Pinus sylvestris" },
 
-			// Picea (2 db)
+			// Picea
 			{ id: 56, genus: "Fenyők", name: "KÖZÖNSÉGES LUCFENYŐ", latin: "Picea abies" },
 			{ id: 57, genus: "Fenyők", name: "EZÜSTFENYŐ", latin: "Picea glauca var. glauca" },
 			
-			// Fenyőfélék (2 db)
+			// Fenyőfélék
 			{ id: 58, genus: "Fenyők", name: "EURÓPAI VÖRÖSFENYŐ", latin: "Larix decidua" },
 			{ id: 59, genus: "Fenyők", name: "KÖZÖNSÉGES JEGENYEFENYŐ", latin: "Abies alba" },
 
-			// Corylus (2 db)
+			// Corylus
 			{ id: 60, genus: "Mogyorók", name: "TÖRÖKMOGYORÓ", latin: "Corylus colurna" },
 			{ id: 61, genus: "Mogyorók", name: "EURÓPAI MOGYORÓ", latin: "Corylus avellana" },
 
-			// Ulmus (2 db)
+			// Ulmus
 			{ id: 62, genus: "Szilek", name: "VÉNIC SZIL", latin: "Ulmus laevis" },
 			{ id: 63, genus: "Szilek", name: "MEZEI SZIL", latin: "Ulmus minor" },
 			{ id: 64, genus: "Szilek", name: "HEGYI SZIL", latin: "Ulmus glabra" },
 
-			// Cserjék (3 db)
+			// Cserjék
 			{ id: 65, genus: "Cserjék", name: "NEMES FAGYAL", latin: "Ligustrum ovalifolium" },
 			{ id: 66, genus: "Cserjék", name: "VESSZŐS FAGYAL", latin: "Ligustrum vulgare" },
 			{ id: 67, genus: "Cserjék", name: "FEKETE BODZA", latin: "Sambucus nigra" },
@@ -580,16 +587,16 @@
 			{ id: 72, genus: "Cserjék", name: "EGYBIBÉS GALAGONYA", latin: "Crataegus monogyna" },
 			{ id: 73, genus: "Cserjék", name: "CSEREGALAGONYA", latin: "Crataegus laevigata" },
 
-			// Kúszónövények (3 db)
+			// Kúszónövények
 			{ id: 74, genus: "Kúszónövények", name: "KÖZÖNSÉGES BOROSTYÁN", latin: "Hedera helix" },
 			{ id: 75, genus: "Kúszónövények", name: "ERDEI ISZALAG", latin: "Clematis vitalba" },
 			{ id: 76, genus: "Kúszónövények", name: "LILAAKÁC", latin: "Wisteria sinensis" },
 
-			// Egyéb életformák (2 db)
+			// Egyéb életformák
 			{ id: 77, genus: "Egyéb", name: "OLASZNÁD", latin: "Arundo donax" },
 			{ id: 78, genus: "Egyéb", name: "FEHÉR FAGYÖNGY", latin: "Viscum album" },
 
-			// Egyéb fák (18 db)
+			// Egyéb fák
 			{ id: 79, genus: "Egyéb", name: "MIRIGYES BÁLVÁNYFA", latin: "Ailanthus altissima" },
 			{ id: 80, genus: "Egyéb", name: "MÉZGÁS ÉGER", latin: "Alnus glutinosa" },
 			{ id: 81, genus: "Egyéb", name: "BIBIRCSES NYÍR", latin: "Betula pendula" },
@@ -643,6 +650,10 @@
             'lepenyfa', 'szil', 'verszilva', 'meggy'
         ];
 
+        function isDesktopViewport() {
+            return window.matchMedia('(min-width: 640px)').matches;
+        }
+
         function getFilterCategory(tree) {
             return FILTER_GENERA.includes(tree.genus) ? tree.genus : 'Egyéb';
         }
@@ -655,7 +666,6 @@
                 .replace(/\s+/g, "_");
         }
 
-        // Eredeti (számozás nélküli) fotó elérési útja - minden egyéb menüben ezt használjuk
         function getImagePath(treeName) {
             return `fafotok/${getBaseImageName(treeName)}.png`;
         }
@@ -830,20 +840,20 @@
             if (tbody.children.length === 0) {
                 tbody.innerHTML = treeDatabase.map(tree => `
                     <tr class="hover:bg-stone-50 transition-colors">
-                        <td class="p-3 sm:p-4 align-middle">
+                        <td class="p-2 sm:p-4 align-middle">
                             <img src="${getImagePath(tree.name)}" alt="${escapeHtml(tree.name)}" loading="lazy"
-                                class="w-[200px] h-[200px] object-contain bg-stone-900 rounded-xl border border-stone-200 shadow-sm block">
+                                class="w-14 h-14 sm:w-[200px] sm:h-[200px] object-contain bg-stone-900 rounded-lg sm:rounded-xl border border-stone-200 shadow-sm block">
                         </td>
-                        <td class="p-3 sm:p-4 align-middle font-bold text-stone-900">
-                            <span class="text-xs font-semibold text-emerald-700 block mb-0.5">#${tree.id}</span>
+                        <td class="p-2 sm:p-4 align-middle font-bold text-stone-900 break-words">
+                            <span class="text-[10px] sm:text-xs font-semibold text-emerald-700 block mb-0.5">#${tree.id}</span>
                             ${escapeHtml(tree.name)}
                         </td>
-                        <td class="p-3 sm:p-4 align-middle">
-                            <span class="inline-block text-xs sm:text-sm font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        <td class="hidden sm:table-cell p-4 align-middle">
+                            <span class="inline-block text-sm font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
                                 ${escapeHtml(tree.genus)}
                             </span>
                         </td>
-                        <td class="p-3 sm:p-4 align-middle italic text-emerald-800 font-medium">
+                        <td class="p-2 sm:p-4 align-middle italic text-emerald-800 font-medium break-words">
                             ${escapeHtml(tree.latin)}
                         </td>
                     </tr>
@@ -885,7 +895,7 @@
 
                 return `
                     <button type="button" onclick="jumpToGenus('${escapeHtml(entry.genus).replace(/'/g, "\\'")}')"
-                        class="shrink-0 lg:w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all text-left ${btnClasses}">
+                        class="shrink-0 lg:w-full flex items-center justify-between gap-2 px-3 py-1.5 lg:py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all text-left ${btnClasses}">
                         <span class="truncate">${escapeHtml(entry.genus)}</span>
                         <span class="text-[11px] px-1.5 py-0.5 rounded-md font-bold ${badgeClasses}">${entry.count}</span>
                     </button>
@@ -928,6 +938,8 @@
             const counter = document.getElementById('study-photo-counter');
             const prevBtn = document.getElementById('study-prev-photo-btn');
             const nextBtn = document.getElementById('study-next-photo-btn');
+            const mobileBadge = document.getElementById('study-mobile-photo-badge');
+            const mobileCounter = document.getElementById('study-mobile-photo-counter');
 
             const currentSrc = studyPhotos[currentStudyPhotoIndex] || getImagePath(tree.name);
             photo.src = currentSrc;
@@ -939,9 +951,13 @@
                 counter.innerText = `Fotó ${currentStudyPhotoIndex + 1} / ${studyPhotos.length}`;
                 prevBtn.disabled = currentStudyPhotoIndex === 0;
                 nextBtn.disabled = currentStudyPhotoIndex === studyPhotos.length - 1;
+
+                mobileBadge.classList.remove('hidden');
+                mobileCounter.innerText = `Fotó ${currentStudyPhotoIndex + 1} / ${studyPhotos.length}`;
             } else {
                 switcher.classList.add('hidden');
                 switcher.classList.remove('flex');
+                mobileBadge.classList.add('hidden');
             }
         }
 
@@ -977,15 +993,18 @@
             const progressPercent = ((currentStudyIndex + 1) / treeDatabase.length) * 100;
             document.getElementById('study-progress-bar').style.width = `${progressPercent}%`;
 
+            const isLast = currentStudyIndex === treeDatabase.length - 1;
             document.getElementById('study-prev-btn').disabled = currentStudyIndex === 0;
             document.getElementById('study-next-btn').innerHTML =
-                currentStudyIndex === treeDatabase.length - 1 ? 'Befejezés &gt;&gt;' : 'Következő &gt;&gt;';
+                isLast ? 'Újra &gt;&gt;' : 'Következő &gt;&gt;';
 
             renderStudyPhoto(tree);
 
             const latinInput = document.getElementById('study-latin-input');
             latinInput.value = '';
-            latinInput.focus();
+            if (isDesktopViewport()) {
+                latinInput.focus();
+            }
 
             const discoveredPhotos = await getStudyPhotosForTree(tree);
             if (token !== studyLoadToken || activeMode !== 'study') return;
@@ -1005,10 +1024,50 @@
         function nextStudyTree() {
             if (currentStudyIndex < treeDatabase.length - 1) {
                 currentStudyIndex++;
-                loadStudyTree();
             } else {
-                backToMenu();
+                currentStudyIndex = 0;
             }
+            loadStudyTree();
+        }
+
+        function initStudyPhotoSwipe() {
+            const container = document.getElementById('study-photo-container');
+            if (!container) return;
+
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let isSwiping = false;
+
+            container.addEventListener('touchstart', event => {
+                if (activeMode !== 'study' || studyPhotos.length <= 1) return;
+                if (event.touches.length !== 1) return;
+                touchStartX = event.touches[0].clientX;
+                touchStartY = event.touches[0].clientY;
+                isSwiping = true;
+            }, { passive: true });
+
+            container.addEventListener('touchend', event => {
+                if (!isSwiping || activeMode !== 'study' || studyPhotos.length <= 1) {
+                    isSwiping = false;
+                    return;
+                }
+                isSwiping = false;
+
+                const touch = event.changedTouches[0];
+                if (!touch) return;
+
+                const deltaX = touch.clientX - touchStartX;
+                const deltaY = touch.clientY - touchStartY;
+                const swipeThreshold = 40;
+
+                if (Math.abs(deltaX) > swipeThreshold && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+                    if (deltaX < 0) {
+                        nextStudyPhoto();
+                    } else {
+                        prevStudyPhoto();
+                    }
+                }
+            }, { passive: true });
         }
 
         function getActiveNameMode() {
@@ -1145,10 +1204,12 @@
             document.getElementById('skip-button').classList.remove('hidden');
             document.getElementById('primary-action-text').innerText = quizMode === 'practice' ? 'Ellenőrzés' : 'Következő';
 
-            if (mode === 'latin') {
-                latinInputField.focus();
-            } else {
-                inputField.focus();
+            if (isDesktopViewport()) {
+                if (mode === 'latin') {
+                    latinInputField.focus();
+                } else {
+                    inputField.focus();
+                }
             }
         }
 
@@ -1287,7 +1348,9 @@
             document.getElementById('skip-button').classList.add('hidden');
             document.getElementById('primary-action-text').innerText = 'Következő';
             answerChecked = true;
-            document.getElementById('primary-action').focus();
+            if (isDesktopViewport()) {
+                document.getElementById('primary-action').focus();
+            }
         }
 
         function finishQuiz() {
@@ -1358,18 +1421,18 @@
                 `;
 
                 resultListHtml += `
-                    <div class="p-4 flex items-center justify-between gap-4 hover:bg-stone-50 transition-colors">
-                        <div class="flex items-center gap-3">
-                            <span class="w-12 h-8 rounded-xl flex items-center justify-center font-bold text-xs ${scoreStyle}">
+                    <div class="p-3.5 sm:p-4 flex items-center justify-between gap-3 sm:gap-4 hover:bg-stone-50 transition-colors">
+                        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                            <span class="w-11 sm:w-12 h-8 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 ${scoreStyle}">
                                 ${totalPoints}/${pointsPerTree}
                             </span>
-                            <div>
-                                <div class="text-sm font-semibold text-stone-900">${i + 1}. kérdés • Fa #${treeId} <span class="text-xs font-normal text-stone-500">(${escapeHtml(tree.genus)})</span></div>
+                            <div class="min-w-0">
+                                <div class="text-xs sm:text-sm font-semibold text-stone-900 truncate">${i + 1}. kérdés • Fa #${treeId} <span class="text-xs font-normal text-stone-500">(${escapeHtml(tree.genus)})</span></div>
                                 ${correctDetailsHtml}
                             </div>
                         </div>
-                        <div class="text-right">
-                            <div class="text-xs text-stone-400">Te válaszaid:</div>
+                        <div class="text-right shrink-0">
+                            <div class="text-[11px] sm:text-xs text-stone-400">Te válaszaid:</div>
                             ${userDetailsHtml}
                         </div>
                     </div>
@@ -1409,6 +1472,10 @@
         }
 
         async function addToStatistics() {
+            if (!isDesktopViewport()) {
+                return;
+            }
+
             const button = document.getElementById('statistics-button');
 
             if (typeof XLSX === 'undefined') {
@@ -1525,6 +1592,7 @@
         }
 
         function showStatisticsStatus(message, isError) {
+            if (!isDesktopViewport()) return;
             const status = document.getElementById('statistics-status');
             status.textContent = message;
             status.className = `mt-3 text-center text-sm ${isError ? 'text-rose-600' : 'text-emerald-700'}`;
@@ -1655,6 +1723,7 @@
             }
         });
 
+        initStudyPhotoSwipe();
         updateTreeCounts();
     </script>
 </body>
